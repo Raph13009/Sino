@@ -90,3 +90,12 @@ GSC via Composio: free for this workflow. No Ahrefs/Semrush.
 - Cover: Unsplash industrial technicians photo, shared with CMS SA; industrial-equipment SEO description tightened for 2027 readiness.
 - Themes A (advanced manufacturing relocation) and C (AI sales automation consulting) left for a later run.
 - Team email sent to raphael@ + max@.
+
+### 2026-11-30 — Autonomous Insight (theme A: compliance services)
+
+- GSC final web, 15–28 Nov and 1–28 Nov. Non-brand queries still 0 clicks. Largest covered gaps remain greentech outsourcing (55 impr / 28d, pos ~9.7; dedicated Insight already ~pos 2.5) and EU–China agencies (25 impr, pos ~1.1, 0 clicks).
+- GA4 1–28 Nov: 61 sessions, 257 page_view, 5 Organic Search, 5 AI Assistant (`chatgpt.com`, 5 `ai_referral`), 3 LinkedIn, 3 `contact_cta_click`. 15–28 Nov: 83 page_view, 1 `ai_referral`, no `contact_cta_click`.
+- Auto-pick **A**: what China market entry compliance services should cover. Query 3 impr, pos ~95.3, 0 clicks, on the agency explainer, no dedicated page. Distinct from the Machinery Regulation and generics Insights.
+- **B** left open: why use an agency for China market entry (3 impr, pos 6, already on the agency explainer). **C** left open: European greentech positioning in the Chinese B2B market (3 impr, pos 5.3, on `/insights` only).
+- Published EN+ZH `china-market-entry-compliance-services` (`translation_group` china-market-entry-compliance-016), CTA Market Entry. Cover: Pexels factory engineers photo, shared with the CMS service account. Live EN+ZH returned 200 with the cover.
+- Team email sent to raphael@ + max@. Newsletter blast skipped: `NEWSLETTER_BROADCAST_SECRET` is not in this environment.
