@@ -1,11 +1,12 @@
 # Self-contained OPOPA Insight stack for Dokploy.
 # Includes local Ollama so the host does not need a preinstalled daemon.
-# First boot pulls qwen2.5:14b (large download / RAM). Use 7b if the VPS is tight:
-#   OLLAMA_MODEL=qwen2.5:7b
+# Default model is 7b (RAM-safe on shared BoostAI host). Override with 14b if headroom exists.
 services:
   ollama:
     image: ollama/ollama:latest
     restart: unless-stopped
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
     volumes:
       - ollama_data:/root/.ollama
     networks:
@@ -20,7 +21,7 @@ services:
       - ollama
     environment:
       OLLAMA_HOST: http://ollama:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:14b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
       OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:7b}
     entrypoint: ["/bin/sh", "-c"]
     command:
@@ -47,7 +48,7 @@ services:
       - .env
     environment:
       OLLAMA_URL: http://ollama:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:14b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
       OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:7b}
       SITE_ORIGIN: ${SITE_ORIGIN:-https://www.opopa-partners.com}
     # Stay up so Dokploy compose schedules can `docker exec` publish-once.
