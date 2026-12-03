@@ -2,11 +2,11 @@ import { Agent } from "undici";
 
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-/** Local Ollama loads can exceed undici's default 300s headers timeout. */
+/** Slow CPU Ollama on a shared host can take a long time — allow multi-hour runs. */
 const ollamaAgent = new Agent({
-  headersTimeout: 1_800_000,
-  bodyTimeout: 1_800_000,
-  connectTimeout: 60_000,
+  headersTimeout: 0,
+  bodyTimeout: 0,
+  connectTimeout: 120_000,
 });
 
 async function fetchOllama(
@@ -41,7 +41,7 @@ export async function ollamaChat(options: {
     // Keep context modest so small models fit alongside other BoostAI services.
     numCtx = 2048,
     numPredict = 1024,
-    timeoutMs = 1_800_000,
+    timeoutMs = 4 * 60 * 60 * 1000, // 4h — fine if the host is slow
   } = options;
 
   const url = `${baseUrl.replace(/\/$/, "")}/api/chat`;
@@ -128,7 +128,7 @@ export async function ollamaChatWithFallback(options: {
         messages: [{ role: "user", content: "Reply with OK only." }],
         numPredict: 8,
         numCtx: 512,
-        timeoutMs: 600_000,
+        timeoutMs: 60 * 60 * 1000,
       });
       const content = await ollamaChat({
         baseUrl: options.baseUrl,
