@@ -128,7 +128,7 @@ Code: [`scripts/insight-worker/`](../scripts/insight-worker/README.md)
 | Item | Value |
 |------|--------|
 | Schedule | `0 9 * * 1,3,5` Europe/Paris (Mon / Wed / Fri 09:00) |
-| LLM | Ollama on Dokploy host `http://127.0.0.1:11434` — model `qwen2.5:14b` (fallback `qwen2.5:7b`) |
+| LLM | Ollama in Dokploy compose — model `qwen2.5:3b` (shared host; raise to 7b/14b if RAM allows) |
 | CMS write | Same Google SA as the site, with **Editor** on Blog Index + Articles + Images folders |
 | Notify | Resend team email + optional `POST /api/newsletter/broadcast` |
 

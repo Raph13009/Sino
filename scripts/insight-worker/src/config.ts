@@ -15,8 +15,8 @@ const envSchema = z.object({
     .string()
     .default("1dc6cYYDFl9yatjxBiXSDZ7kwOdt9BmVc"),
   OLLAMA_URL: z.string().url().default("http://127.0.0.1:11434"),
-  OLLAMA_MODEL: z.string().default("qwen2.5:14b"),
-  OLLAMA_FALLBACK_MODEL: z.string().default("qwen2.5:7b"),
+  OLLAMA_MODEL: z.string().default("qwen2.5:3b"),
+  OLLAMA_FALLBACK_MODEL: z.string().default("qwen2.5:3b"),
   SITE_ORIGIN: z.string().url().default("https://www.opopa-partners.com"),
   GSC_SITE_URL: z.string().default("sc-domain:opopa-partners.com"),
   GA4_PROPERTY_ID: z.string().default("560091484"),

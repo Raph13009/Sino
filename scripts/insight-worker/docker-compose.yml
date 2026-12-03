@@ -1,6 +1,6 @@
 # Self-contained OPOPA Insight stack for Dokploy.
 # Includes local Ollama so the host does not need a preinstalled daemon.
-# Default model is 7b (RAM-safe on shared BoostAI host). Override with 14b if headroom exists.
+# Default model is 3b on shared BoostAI (7b/14b OOM'd). Override upward if the host has headroom.
 services:
   ollama:
     image: ollama/ollama:latest
@@ -21,8 +21,8 @@ services:
       - ollama
     environment:
       OLLAMA_HOST: http://ollama:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
-      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:7b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:3b}
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
@@ -32,6 +32,9 @@ services:
           ollama list >/dev/null 2>&1 && break
           sleep 2
         done
+        # Drop heavy models that OOM this host so only the active one stays.
+        ollama rm qwen2.5:14b >/dev/null 2>&1 || true
+        ollama rm qwen2.5:7b >/dev/null 2>&1 || true
         echo "Pulling $$OLLAMA_MODEL..."
         ollama pull "$$OLLAMA_MODEL" || ollama pull "$$OLLAMA_FALLBACK_MODEL"
         echo "Model ready."
@@ -48,8 +51,8 @@ services:
       - .env
     environment:
       OLLAMA_URL: http://ollama:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
-      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:7b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:3b}
       SITE_ORIGIN: ${SITE_ORIGIN:-https://www.opopa-partners.com}
     # Stay up so Dokploy compose schedules can `docker exec` publish-once.
     command: ["sleep", "infinity"]

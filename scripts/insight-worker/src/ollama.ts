@@ -14,9 +14,9 @@ export async function ollamaChat(options: {
     model,
     messages,
     temperature = 0.4,
-    // Keep context modest so 7b fits alongside other BoostAI services.
-    numCtx = 4096,
-    numPredict = 2048,
+    // Keep context modest so small models fit alongside other BoostAI services.
+    numCtx = 2048,
+    numPredict = 1536,
     timeoutMs = 600_000,
   } = options;
 
