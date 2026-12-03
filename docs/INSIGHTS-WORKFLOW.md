@@ -121,31 +121,28 @@ Otherwise wait for the ~3-minute cache window.
 
 ## Autopublish Dokploy (Ollama local)
 
-Scheduled Insight publishing no longer uses Cursor Automations (token cost). It runs as a **Dokploy worker** with **local Ollama**.
+Scheduled Insight publishing no longer uses Cursor Automations (token cost). It runs as **one** Dokploy Compose service in project **BoostAI** with **local Ollama**.
 
 Code: [`scripts/insight-worker/`](../scripts/insight-worker/README.md)
 
 | Item | Value |
 |------|--------|
-| Schedule | `0 9 * * 1,3,5` Europe/Paris (Mon / Wed / Fri 09:00) |
-| LLM | Ollama in Dokploy compose — model `qwen2.5:3b` (shared host; raise to 7b/14b if RAM allows) |
-| CMS write | Same Google SA as the site, with **Editor** on Blog Index + Articles + Images folders |
+| Dokploy | BoostAI → production → compose **`opopa-insight-worker`** (single stack) |
+| Schedule | `OPOPA Insight MonWedFri` — `0 9 * * 1,3,5` Europe/Paris |
+| Command | `node dist/index.js` inside service `insight-worker` |
+| LLM | Ollama in the same compose — **`qwen2.5:3b`** (7b/14b OOM on this host) |
+| CMS write | SA with **Editor** on Blog Index + Articles + Images |
 | Notify | Resend team email + optional `POST /api/newsletter/broadcast` |
 
-Host bootstrap (once):
+Do **not** create extra compose apps for retries. Redeploy the same `opopa-insight-worker` only. Avoid spamming **Run manually** while a schedule job is already `running` (CPU Ollama is slow).
+
+One-shot publish (local or host):
 
 ```bash
 cd scripts/insight-worker
-./scripts/bootstrap-ollama.sh
-```
-
-One-shot publish:
-
-```bash
-cd scripts/insight-worker
-cp .env.example .env   # fill secrets from Vercel production
+cp .env.example .env   # fill secrets
 npm install
 npm run publish-once
 ```
 
-Disable the old Cursor Automation **OPOPA Insight auto-publish** so it does not double-publish.
+Cursor Automation **Blog-3/w** has been deleted (cutover done).
