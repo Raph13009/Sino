@@ -33,11 +33,14 @@ services:
           sleep 2
         done
         # Drop heavy models that OOM this host so only the active one stays.
-        ollama rm qwen2.5:14b >/dev/null 2>&1 || true
-        ollama rm qwen2.5:7b >/dev/null 2>&1 || true
+        for heavy in qwen2.5:14b qwen2.5:7b; do
+          curl -fsS -X DELETE "$$OLLAMA_HOST/api/delete" -d "{\"name\":\"$$heavy\"}" >/dev/null 2>&1 || true
+          ollama rm "$$heavy" >/dev/null 2>&1 || true
+        done
         echo "Pulling $$OLLAMA_MODEL..."
         ollama pull "$$OLLAMA_MODEL" || ollama pull "$$OLLAMA_FALLBACK_MODEL"
         echo "Model ready."
+        ollama list || true
     networks:
       - insight_internal
     restart: "no"

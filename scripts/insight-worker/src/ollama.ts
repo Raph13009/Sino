@@ -1,4 +1,13 @@
+import { Agent } from "undici";
+
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
+
+/** Local Ollama loads can exceed undici's default 300s headers timeout. */
+const ollamaAgent = new Agent({
+  headersTimeout: 900_000,
+  bodyTimeout: 900_000,
+  connectTimeout: 60_000,
+});
 
 export async function ollamaChat(options: {
   baseUrl: string;
@@ -17,7 +26,7 @@ export async function ollamaChat(options: {
     // Keep context modest so small models fit alongside other BoostAI services.
     numCtx = 2048,
     numPredict = 1536,
-    timeoutMs = 600_000,
+    timeoutMs = 900_000,
   } = options;
 
   const url = `${baseUrl.replace(/\/$/, "")}/api/chat`;
@@ -29,10 +38,13 @@ export async function ollamaChat(options: {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
+      // @ts-expect-error Node fetch accepts undici dispatcher
+      dispatcher: ollamaAgent,
       body: JSON.stringify({
         model,
         messages,
         stream: false,
+        keep_alive: "10m",
         options: {
           temperature,
           num_ctx: numCtx,
