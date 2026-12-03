@@ -118,3 +118,34 @@ Otherwise wait for the ~3-minute cache window.
 - Cover images: keyed by Drive file ID, optimized variants cached ~30 days at the CDN (`stale-while-revalidate` up to a year)
 - Changing `cover_image_url` to a new Drive file creates a new cache key and appears with the CMS window
 - If Google is temporarily unavailable, previously cached pages and images keep serving
+
+## Autopublish Dokploy (Ollama local)
+
+Scheduled Insight publishing no longer uses Cursor Automations (token cost). It runs as a **Dokploy worker** with **local Ollama**.
+
+Code: [`scripts/insight-worker/`](../scripts/insight-worker/README.md)
+
+| Item | Value |
+|------|--------|
+| Schedule | `0 9 * * 1,3,5` Europe/Paris (Mon / Wed / Fri 09:00) |
+| LLM | Ollama on Dokploy host `http://127.0.0.1:11434` — model `qwen2.5:14b` (fallback `qwen2.5:7b`) |
+| CMS write | Same Google SA as the site, with **Editor** on Blog Index + Articles + Images folders |
+| Notify | Resend team email + optional `POST /api/newsletter/broadcast` |
+
+Host bootstrap (once):
+
+```bash
+cd scripts/insight-worker
+./scripts/bootstrap-ollama.sh
+```
+
+One-shot publish:
+
+```bash
+cd scripts/insight-worker
+cp .env.example .env   # fill secrets from Vercel production
+npm install
+npm run publish-once
+```
+
+Disable the old Cursor Automation **OPOPA Insight auto-publish** so it does not double-publish.

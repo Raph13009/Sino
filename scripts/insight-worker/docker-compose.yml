@@ -1,0 +1,62 @@
+# Self-contained OPOPA Insight stack for Dokploy.
+# Includes local Ollama so the host does not need a preinstalled daemon.
+# First boot pulls qwen2.5:14b (large download / RAM). Use 7b if the VPS is tight:
+#   OLLAMA_MODEL=qwen2.5:7b
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - insight_internal
+    # Optional host publish if you also want host curl access:
+    # ports:
+    #   - "11434:11434"
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:14b}
+      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:7b}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        echo "Waiting for Ollama..."
+        for i in $$(seq 1 60); do
+          ollama list >/dev/null 2>&1 && break
+          sleep 2
+        done
+        echo "Pulling $$OLLAMA_MODEL..."
+        ollama pull "$$OLLAMA_MODEL" || ollama pull "$$OLLAMA_FALLBACK_MODEL"
+        echo "Model ready."
+    networks:
+      - insight_internal
+    restart: "no"
+
+  insight-worker:
+    build: .
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    env_file:
+      - .env
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:14b}
+      OLLAMA_FALLBACK_MODEL: ${OLLAMA_FALLBACK_MODEL:-qwen2.5:7b}
+      SITE_ORIGIN: ${SITE_ORIGIN:-https://www.opopa-partners.com}
+    networks:
+      - insight_internal
+    restart: "no"
+
+volumes:
+  ollama_data:
+
+networks:
+  insight_internal:
+    driver: bridge
