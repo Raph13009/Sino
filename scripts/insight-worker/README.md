@@ -36,13 +36,12 @@ Site read scopes stay readonly in Next.js. This worker uses write scopes separat
 1. Project **BoostAI** → create Compose (or Application) `opopa-insight-worker`
 2. Git: `Raph13009/Sino`, path / compose file `scripts/insight-worker/docker-compose.yml`
 3. Paste all env vars from `.env.example` (full set)
-4. Ensure `network_mode: host` so `127.0.0.1:11434` reaches Ollama
-5. Schedule:
+4. Compose keeps `ollama` + idle `insight-worker` (`sleep infinity`) on the internal network
+5. Schedule (type **compose**, service `insight-worker`):
    - name: `OPOPA Insight MonWedFri`
    - cron: `0 9 * * 1,3,5`
    - timezone: `Europe/Paris`
-   - command: `docker compose -f scripts/insight-worker/docker-compose.yml run --rm insight-worker`
-     (or Application CMD `node dist/index.js` if built as app)
+   - command: `node dist/index.js`
 6. Run schedule manually once; check logs + live URLs
 
 ### dokploy-server alternative
