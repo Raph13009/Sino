@@ -14,7 +14,7 @@ const articleSchema = z.object({
   cta_service: z.enum(CTA_SERVICES),
   target_keyword: z.string().min(3).max(80),
   angle: z.string().min(20).max(280),
-  body: z.string().min(400),
+  body: z.string().min(250),
   h2_recap: z.array(z.string()).min(3).max(6),
 });
 
@@ -90,14 +90,14 @@ async function generateOne(
 Search intent: ${theme.intent}
 Angle: ${theme.angle}
 Preferred CTA: ${theme.cta}
-Write a full Insight article (~700-1000 words) as JSON.`
+Write a concise Insight (~450-650 words, 3-4 H2 questions) as JSON.`
       : `Translate and adapt this Insight theme for Simplified Chinese readers.
 Theme title (EN hint): ${theme.title}
 Intent: ${theme.intent}
 Angle: ${theme.angle}
 Preferred CTA: ${theme.cta}
 Preferred slug: ${enSlug || slugify(theme.title)}
-Write a full Chinese Insight (~700-1000 Chinese characters equivalent depth) as JSON.`;
+Write a concise Chinese Insight (3-4 H2 questions, similar depth to ~450-650 EN words) as JSON.`;
 
   const { content, modelUsed } = await ollamaChatWithFallback({
     baseUrl: config.OLLAMA_URL,

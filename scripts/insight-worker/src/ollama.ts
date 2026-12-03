@@ -4,10 +4,25 @@ export type ChatMessage = { role: "system" | "user" | "assistant"; content: stri
 
 /** Local Ollama loads can exceed undici's default 300s headers timeout. */
 const ollamaAgent = new Agent({
-  headersTimeout: 900_000,
-  bodyTimeout: 900_000,
+  headersTimeout: 1_800_000,
+  bodyTimeout: 1_800_000,
   connectTimeout: 60_000,
 });
+
+async function fetchOllama(
+  url: string,
+  body: unknown,
+  signal: AbortSignal,
+): Promise<Response> {
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    signal,
+    // @ts-expect-error Node fetch accepts undici dispatcher
+    dispatcher: ollamaAgent,
+    body: JSON.stringify(body),
+  });
+}
 
 export async function ollamaChat(options: {
   baseUrl: string;
@@ -25,8 +40,8 @@ export async function ollamaChat(options: {
     temperature = 0.4,
     // Keep context modest so small models fit alongside other BoostAI services.
     numCtx = 2048,
-    numPredict = 1536,
-    timeoutMs = 900_000,
+    numPredict = 1024,
+    timeoutMs = 1_800_000,
   } = options;
 
   const url = `${baseUrl.replace(/\/$/, "")}/api/chat`;
@@ -34,35 +49,57 @@ export async function ollamaChat(options: {
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      // @ts-expect-error Node fetch accepts undici dispatcher
-      dispatcher: ollamaAgent,
-      body: JSON.stringify({
+    // Stream so headers return immediately (CPU Ollama can take minutes to finish).
+    const response = await fetchOllama(
+      url,
+      {
         model,
         messages,
-        stream: false,
+        stream: true,
         keep_alive: "10m",
         options: {
           temperature,
           num_ctx: numCtx,
           num_predict: numPredict,
         },
-      }),
-    });
+      },
+      controller.signal,
+    );
 
     if (!response.ok) {
       const text = await response.text();
       throw new Error(`Ollama chat failed (${response.status}): ${text.slice(0, 400)}`);
     }
 
-    const data = (await response.json()) as {
-      message?: { content?: string };
-      response?: string;
-    };
-    const content = data.message?.content ?? data.response ?? "";
+    if (!response.body) throw new Error("Ollama returned empty body");
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let content = "";
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop() ?? "";
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        try {
+          const chunk = JSON.parse(trimmed) as {
+            message?: { content?: string };
+            response?: string;
+            done?: boolean;
+          };
+          content += chunk.message?.content ?? chunk.response ?? "";
+        } catch {
+          // ignore partial JSON lines
+        }
+      }
+    }
+
     if (!content.trim()) throw new Error("Ollama returned empty content");
     return content.trim();
   } finally {
@@ -84,6 +121,15 @@ export async function ollamaChatWithFallback(options: {
   let lastError: unknown;
   for (const model of models) {
     try {
+      // Warm-up: tiny completion so weights load before the long article call.
+      await ollamaChat({
+        baseUrl: options.baseUrl,
+        model,
+        messages: [{ role: "user", content: "Reply with OK only." }],
+        numPredict: 8,
+        numCtx: 512,
+        timeoutMs: 600_000,
+      });
       const content = await ollamaChat({
         baseUrl: options.baseUrl,
         model,
