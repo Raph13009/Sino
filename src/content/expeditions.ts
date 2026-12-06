@@ -39,14 +39,6 @@ export const expeditionImages = {
   },
 } as const;
 
-export const photoCredits = [
-  { place: "Shenzhen", author: "Charlie fong", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Shenzhen_West_at_dust2021.jpg" },
-  { place: "Shenzhen High-Tech Park", author: "MNXANL", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:201611_Shenzhen_High-Tech_Park,_Nanshan_District.jpg" },
-  { place: "Shanghai", author: "Daniel Lu", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu.jpg" },
-  { place: "Huaqiangbei", author: "Mx. Granger", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:%E5%8D%8E%E5%BC%BA%E7%94%B5%E5%AD%90%E4%B8%96%E7%95%8C_1.jpg" },
-  { place: "Zhongguancun", author: "N509FZ", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Zhongguancun_Science_and_Technology_Trade_Center_(20201130140914).jpg" },
-  { place: "Hangzhou", author: "Danielinblue", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:TaobaoCity_Alibaba_Xixi_Park.jpg" },
-] as const;
 
 export type ExpeditionCopy = {
   nav: string;
@@ -116,7 +108,6 @@ export type ExpeditionCopy = {
   };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
   cta: { eyebrow: string; title: string; description: string; label: string };
-  credits: string;
 };
 
 const en: ExpeditionCopy = {
@@ -291,7 +282,6 @@ const en: ExpeditionCopy = {
     description: "Tell us your objectives and we will outline what a relevant expedition could look like.",
     label: "Discuss your project",
   },
-  credits: "Photographs: Wikimedia Commons contributors",
 };
 
 const fr: ExpeditionCopy = {
@@ -466,7 +456,6 @@ const fr: ExpeditionCopy = {
     description: "Dites-nous vos objectifs, nous esquissons ce que pourrait être une expédition pertinente.",
     label: "Discuter de votre projet",
   },
-  credits: "Photographies : contributeurs de Wikimedia Commons",
 };
 
 const zh: ExpeditionCopy = {
@@ -634,7 +623,6 @@ const zh: ExpeditionCopy = {
     description: "告诉我们您的目标，我们将勾勒一个合适的考察方案。",
     label: "讨论您的项目",
   },
-  credits: "照片来源：维基共享资源贡献者",
 };
 
 export const expeditionCopy: Record<Locale, ExpeditionCopy> = { en, fr, zh };

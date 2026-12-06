@@ -9,7 +9,6 @@ import {
   ExpeditionOffers,
   ExpeditionProcess,
   ExpeditionSectors,
-  PhotoCredits,
 } from "@/components/expeditions/ExpeditionSections";
 import { HomeInsight } from "@/components/home/HomeInsight";
 import { getExpeditionCopy } from "@/content/expeditions";
@@ -54,7 +53,6 @@ export default async function HomePage({ params }: Props) {
       <ExpeditionLegacy locale={locale} />
       <HomeInsight locale={locale} dict={dict} />
       <ExpeditionForm />
-      <PhotoCredits locale={locale} />
     </>
   );
 }

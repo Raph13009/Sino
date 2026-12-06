@@ -11,7 +11,6 @@ import {
   ExpeditionOffers,
   ExpeditionProcess,
   ExpeditionSectors,
-  PhotoCredits,
 } from "@/components/expeditions/ExpeditionSections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { expeditionPath, getExpeditionCopy } from "@/content/expeditions";
@@ -86,7 +85,6 @@ export default async function LearningExpeditionsPage({ params }: Props) {
       <ExpeditionFaq locale={locale} />
       <ExpeditionLegacy locale={locale} />
       <ExpeditionForm />
-      <PhotoCredits locale={locale} />
     </>
   );
 }

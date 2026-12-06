@@ -7,7 +7,6 @@ import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import {
   expeditionImages,
   getExpeditionCopy,
-  photoCredits,
 } from "@/content/expeditions";
 import { localePath, type Locale } from "@/i18n/config";
 
@@ -333,28 +332,6 @@ export function ExpeditionLegacy({ locale }: P) {
             </Button>
           </div>
         </div>
-      </Container>
-    </Section>
-  );
-}
-
-export function PhotoCredits({ locale }: P) {
-  const c = getExpeditionCopy(locale);
-  return (
-    <Section tone="white" className="pb-10">
-      <Container>
-        <p className="text-xs leading-relaxed text-charcoal/70">
-          {c.credits}:{" "}
-          {photoCredits.map((p, i) => (
-            <span key={p.url}>
-              {i > 0 ? " · " : ""}
-              <a href={p.url} rel="noopener noreferrer" target="_blank" className="underline">
-                {p.place}
-              </a>{" "}
-              ({p.author}, {p.license})
-            </span>
-          ))}
-        </p>
       </Container>
     </Section>
   );
