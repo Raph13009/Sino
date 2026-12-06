@@ -68,8 +68,59 @@ function notificationContent(payload: ContactPayload, locale: Locale) {
   return { text, html };
 }
 
-function confirmationContent(payload: ContactPayload, locale: Locale) {
+export type EnquiryKind = "contact" | "expedition";
+
+const expeditionConfirmation: Record<
+  Locale,
+  { subject: string; lines: (name: string) => string[]; sign: string }
+> = {
+  en: {
+    subject: "Thank you for your request | OPOPA Partners",
+    lines: (n) => [
+      `Hi ${n},`,
+      "Thank you for your interest in a learning expedition to China with OPOPA Partners.",
+      "We have received your request and will come back to you shortly with a first discussion about your objectives.",
+    ],
+    sign: "Best,",
+  },
+  fr: {
+    subject: "Merci pour votre demande | OPOPA Partners",
+    lines: (n) => [
+      `Bonjour ${n},`,
+      "Merci de votre intérêt pour une learning expedition en Chine avec OPOPA Partners.",
+      "Nous avons bien reçu votre demande et revenons vers vous rapidement pour échanger sur vos objectifs.",
+    ],
+    sign: "Bien cordialement,",
+  },
+  zh: {
+    subject: "感谢您的咨询 | OPOPA Partners",
+    lines: (n) => [
+      `您好 ${n}，`,
+      "感谢您关注与 OPOPA Partners 合作的中国学习考察项目。",
+      "我们已收到您的需求，并将尽快就您的目标与您联系。",
+    ],
+    sign: "此致，",
+  },
+};
+
+function confirmationContent(
+  payload: ContactPayload,
+  locale: Locale,
+  kind: EnquiryKind,
+) {
   const name = firstName(payload.name);
+
+  if (kind === "expedition") {
+    const c = expeditionConfirmation[locale];
+    const lines = c.lines(name);
+    return {
+      subject: c.subject,
+      text: [...lines.flatMap((l) => [l, ""]), c.sign, "OPOPA Partners"].join("\n"),
+      html:
+        lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("") +
+        `<p>${c.sign}<br />OPOPA Partners</p>`,
+    };
+  }
 
   if (locale === "zh") {
     return {
@@ -127,6 +178,7 @@ function confirmationContent(payload: ContactPayload, locale: Locale) {
 export async function sendContactEmails(
   payload: ContactPayload,
   locale: Locale,
+  kind: EnquiryKind = "contact",
 ): Promise<{ ok: true } | { ok: false; reason: "missing_key" | "delivery" }> {
   const resend = getResendClient();
   if (!resend) {
@@ -137,13 +189,13 @@ export async function sendContactEmails(
   const from = getFromAddress();
   const notifyTo = getNotificationEmail();
   const notification = notificationContent(payload, locale);
-  const confirmation = confirmationContent(payload, locale);
+  const confirmation = confirmationContent(payload, locale, kind);
 
   const internal = await resend.emails.send({
     from,
     to: notifyTo,
     replyTo: payload.email,
-    subject: `New OPOPA enquiry: ${payload.company}`,
+    subject: `${kind === "expedition" ? "New expedition request" : "New OPOPA enquiry"}: ${payload.company}`,
     text: notification.text,
     html: notification.html,
   });

@@ -33,7 +33,9 @@ import {
   useSecondaryNav,
 } from "@/components/layout/SecondaryNav";
 import { ServicesMegaMenu } from "@/components/layout/ServicesMegaMenu";
+import { expeditionPath, getExpeditionCopy } from "@/content/expeditions";
 import { getIndustries, getServiceGroups } from "@/content/localized";
+import { stripLocale } from "@/i18n/config";
 import { media } from "@/content/media";
 import { lockBodyScroll, unlockBodyScroll } from "@/lib/body-scroll-lock";
 import { siteConfig } from "@/lib/site";
@@ -48,10 +50,8 @@ export function SiteHeader() {
   const { dict, locale, path } = useLocale();
   const pathname = usePathname() || "/";
   const reduceMotion = useReducedMotion();
-  const isHome =
-    pathname === "/" ||
-    pathname === `/${locale}` ||
-    pathname === `/${locale}/`;
+  const routePath = stripLocale(pathname);
+  const isHome = routePath === "/" || routePath === expeditionPath;
   const serviceGroups = getServiceGroups(locale, dict);
   const industries = getIndustries(locale, dict);
 
@@ -192,8 +192,8 @@ export function SiteHeader() {
   }, [drawerOpen, closeDrawer, openDrawer]);
 
   const primaryLinks = [
+    { label: getExpeditionCopy(locale).nav, href: path(expeditionPath) },
     { label: dict.nav.primary.insights, href: path("/insights") },
-    { label: dict.nav.primary.ourWork, href: path("/our-work") },
     { label: dict.nav.primary.about, href: path("/about") },
     { label: dict.nav.primary.contact, href: path("/contact") },
   ];

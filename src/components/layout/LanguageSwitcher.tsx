@@ -6,7 +6,9 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import {
   getAlternatePath,
   getLocaleFromPathname,
+  localeHtmlLang,
   localeLabels,
+  locales,
   type Locale,
 } from "@/i18n/config";
 import { cn } from "@/lib/utils";
@@ -36,42 +38,48 @@ export function LanguageSwitcher({
       role="navigation"
       aria-label="Language"
     >
-      <LocaleControl
-        locale="en"
-        label={localeLabels.en}
-        href={
-          activeLocale === "zh" && mappedAlternate
-            ? mappedAlternate
-            : getAlternatePath(pathname, "en")
-        }
-        active={activeLocale === "en"}
-        onNavigate={onNavigate}
-        inverted={inverted}
-      />
-      <span
-        className={cn(
-          "select-none",
-          inverted ? "text-white-warm/35" : "text-border-dark",
-        )}
-        aria-hidden
-      >
-        /
-      </span>
-      <LocaleControl
-        locale="zh"
-        label={localeLabels.zh}
-        href={
-          activeLocale === "en" && mappedAlternate
-            ? mappedAlternate
-            : getAlternatePath(pathname, "zh")
-        }
-        active={activeLocale === "zh"}
-        onNavigate={onNavigate}
-        inverted={inverted}
-      />
+      {locales.map((locale, index) => {
+        const mappedLocale = activeLocale === "en" ? "zh" : "en";
+        // Insight articles only exist in en/zh: use their mapped counterpart.
+        const useMapped =
+          Boolean(mappedAlternate) &&
+          (activeLocale === "en" || activeLocale === "zh") &&
+          locale === mappedLocale;
+        return (
+          <span key={locale} className="inline-flex items-center gap-2">
+            {index > 0 ? (
+              <span
+                className={cn(
+                  "select-none",
+                  inverted ? "text-white-warm/35" : "text-border-dark",
+                )}
+                aria-hidden
+              >
+                /
+              </span>
+            ) : null}
+            <LocaleControl
+              locale={locale}
+              label={localeLabels[locale]}
+              href={
+                useMapped ? mappedAlternate : getAlternatePath(pathname, locale)
+              }
+              active={activeLocale === locale}
+              onNavigate={onNavigate}
+              inverted={inverted}
+            />
+          </span>
+        );
+      })}
     </div>
   );
 }
+
+const switchLabels: Record<Locale, string> = {
+  en: "Switch to English",
+  fr: "Passer en français",
+  zh: "切换到简体中文",
+};
 
 function LocaleControl({
   locale,
@@ -111,11 +119,9 @@ function LocaleControl({
     <Link
       href={href}
       className={classes}
-      hrefLang={locale === "zh" ? "zh-Hans" : "en"}
-      lang={locale === "zh" ? "zh-Hans" : "en"}
-      aria-label={
-        locale === "zh" ? "切换到简体中文" : "Switch to English"
-      }
+      hrefLang={localeHtmlLang[locale]}
+      lang={localeHtmlLang[locale]}
+      aria-label={switchLabels[locale]}
       onClick={onNavigate}
     >
       {label}

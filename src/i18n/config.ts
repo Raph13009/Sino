@@ -1,20 +1,23 @@
-export const locales = ["en", "zh"] as const;
+export const locales = ["en", "fr", "zh"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 
 export const localeHtmlLang: Record<Locale, string> = {
   en: "en",
+  fr: "fr",
   zh: "zh-Hans",
 };
 
 export const localeOgLocale: Record<Locale, string> = {
   en: "en_US",
+  fr: "fr_FR",
   zh: "zh_CN",
 };
 
 export const localeLabels: Record<Locale, string> = {
   en: "EN",
+  fr: "FR",
   zh: "中文",
 };
 
@@ -36,18 +39,22 @@ export function localePath(locale: Locale, path = "/"): string {
   return `/${locale}${normalized}`;
 }
 
-/** Strip `/zh` prefix to get the shared route path. */
+/** Strip the locale prefix (`/fr`, `/zh`) to get the shared route path. */
 export function stripLocale(pathname: string): string {
-  if (pathname === "/zh") return "/";
-  if (pathname.startsWith("/zh/")) {
-    return pathname.slice(3) || "/";
+  for (const l of locales) {
+    if (l === defaultLocale) continue;
+    if (pathname === `/${l}`) return "/";
+    if (pathname.startsWith(`/${l}/`)) return pathname.slice(l.length + 1) || "/";
   }
   return pathname || "/";
 }
 
 export function getLocaleFromPathname(pathname: string): Locale {
-  if (pathname === "/zh" || pathname.startsWith("/zh/")) return "zh";
-  return "en";
+  for (const l of locales) {
+    if (l === defaultLocale) continue;
+    if (pathname === `/${l}` || pathname.startsWith(`/${l}/`)) return l;
+  }
+  return defaultLocale;
 }
 
 /** Map current URL to the equivalent path in another language. */

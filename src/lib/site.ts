@@ -5,11 +5,11 @@ export const siteConfig = {
   legalName: "OPOPA Partners",
   tagline: "Markets in Sync",
   description:
-    "Your operating partner for Europe: reach European projects and clients with local support and local experts.",
+    "Tailor-made learning expeditions and business delegations connecting European companies with China's leading innovation ecosystems.",
   /** Canonical origin. Not taken from env; preview/localhost must never leak. */
   url: PRODUCTION_SITE_URL,
   locale: "en",
-  locales: ["en", "zh"] as const,
+  locales: ["en", "fr", "zh"] as const,
   defaultLocale: "en" as const,
   /** Public contact used in the footer, contact page, schema and legal pages. */
   email: "contact@opopa-partners.com",

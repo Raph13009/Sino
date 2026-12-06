@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { Logo } from "@/components/ui/Logo";
+import { expeditionPath, getExpeditionCopy } from "@/content/expeditions";
 import { getServiceGroups } from "@/content/localized";
 import { siteConfig } from "@/lib/site";
 
@@ -31,6 +32,7 @@ export function SiteFooter() {
   ];
 
   const company = [
+    { label: getExpeditionCopy(locale).nav, href: path(expeditionPath) },
     { label: dict.nav.primary.insights, href: path("/insights") },
     { label: dict.nav.primary.ourWork, href: path("/our-work") },
     { label: dict.nav.primary.about, href: path("/about") },

@@ -5,7 +5,7 @@ export const zh = {
     name: "OPOPA",
     tagline: "市场同频",
     description:
-      "您的欧洲运营合作伙伴：触达欧洲项目与客户，并获得本地支持与本地专家。",
+      "量身定制的学习考察与商务代表团，连接欧洲企业与中国领先的创新生态。",
   },
 
   common: {
@@ -942,7 +942,7 @@ export const zh = {
 
   footer: {
     description:
-      "OPOPA 连接中国工业与绿色技术企业与欧洲：市场准入、本地支持与销售代表。",
+      "OPOPA Partners 为欧洲企业设计在中国的学习考察、创新之旅与商务代表团。",
     tagline: "市场同频",
   },
 

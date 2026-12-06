@@ -3,7 +3,7 @@ export const en = {
     name: "OPOPA",
     tagline: "Markets in Sync",
     description:
-      "Your operating partner for Europe: reach European projects and clients with local support and local experts.",
+      "Tailor-made learning expeditions and business delegations connecting European companies with China's leading innovation ecosystems.",
   },
 
   common: {
@@ -960,7 +960,7 @@ export const en = {
 
   footer: {
     description:
-      "OPOPA connects Chinese industrial and green-tech companies to Europe: market access, local support and sales representation.",
+      "OPOPA Partners designs learning expeditions, innovation tours and business delegations in China for European companies.",
     tagline: "Markets in Sync",
   },
 

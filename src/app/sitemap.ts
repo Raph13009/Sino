@@ -19,6 +19,7 @@ function languageAlternates(
   return {
     languages: {
       en: absoluteUrl(localePath("en", path)),
+      fr: absoluteUrl(localePath("fr", path)),
       "zh-Hans": absoluteUrl(localePath("zh", path)),
       "x-default": absoluteUrl(localePath("en", path)),
     },
@@ -32,7 +33,7 @@ function entryForLocales(
     images?: string[];
   },
 ): SitemapEntry[] {
-  const locales: Locale[] = ["en", "zh"];
+  const locales: Locale[] = ["en", "fr", "zh"];
   return locales.map((locale) => ({
     url: absoluteUrl(localePath(locale, path)),
     ...(options?.lastModified ? { lastModified: options.lastModified } : {}),
@@ -47,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const corePages = [
+    "/learning-expeditions",
     "/services",
     "/industries",
     "/insights",

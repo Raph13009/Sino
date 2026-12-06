@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { en, type Dictionary } from "@/content/locales/en";
+import { fr } from "@/content/locales/fr";
 import { zh } from "@/content/locales/zh";
 
 const allowedIndustries = new Set([
   ...en.form.industryOptions,
+  ...fr.form.industryOptions,
   ...zh.form.industryOptions,
 ]);
 

@@ -223,7 +223,8 @@ function toSummary(record: ValidatedRecord): InsightSummary {
 export async function getInsightSummaries(locale: Locale): Promise<InsightSummary[]> {
   try {
     const records = await getValidatedPublishedRecords();
-    const localized = records.filter((record) => record.language === locale);
+    const source = locale === "fr" ? "en" : locale; // no FR articles yet: show EN
+    const localized = records.filter((record) => record.language === source);
     return localized.map(toSummary);
   } catch (error) {
     cmsError("Failed to load insight summaries.", error);
@@ -248,7 +249,8 @@ export async function getInsightBySlug(
   try {
     const records = await getValidatedPublishedRecords();
     const record = records.find(
-      (item) => item.language === locale && item.slug === slug,
+      (item) =>
+        item.language === (locale === "fr" ? "en" : locale) && item.slug === slug,
     );
     if (!record) return undefined;
 

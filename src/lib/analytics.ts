@@ -11,7 +11,11 @@
  * Never send form field values, emails, or message text.
  */
 
-import { getLocaleFromPathname, stripLocale } from "@/i18n/config";
+import {
+  getLocaleFromPathname,
+  stripLocale,
+  type Locale,
+} from "@/i18n/config";
 import { isProductionDeployment } from "./site";
 
 export const GA_CONSENT_STORAGE_KEY = "opopa_analytics_consent";
@@ -125,7 +129,7 @@ export function trackEvent(name: string, params: EventParams = {}) {
 export function classifyPath(pathname: string): {
   page_type: PageType;
   content_group: ContentGroup;
-  site_locale: "en" | "zh";
+  site_locale: Locale;
   route_path: string;
 } {
   const site_locale = getLocaleFromPathname(pathname);

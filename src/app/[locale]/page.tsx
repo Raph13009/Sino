@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { HomeClientLogos } from "@/components/home/HomeClientLogos";
-import { HomeContext } from "@/components/home/HomeContext";
-import { HomeCredibility } from "@/components/home/HomeCredibility";
-import { HomeSelectedWork } from "@/components/home/HomeSelectedWork";
-import { HomeServices } from "@/components/home/HomeServices";
-import { HomeHero } from "@/components/home/HomeHero";
-import { HomeIndustries } from "@/components/home/HomeIndustries";
-import { HomeIndustriesFit } from "@/components/home/HomeIndustriesFit";
+import { ExpeditionForm } from "@/components/expeditions/ExpeditionForm";
+import {
+  ExpeditionHero,
+  ExpeditionHubs,
+  ExpeditionIntro,
+  ExpeditionItinerary,
+  ExpeditionLegacy,
+  ExpeditionOffers,
+  ExpeditionProcess,
+  ExpeditionSectors,
+  PhotoCredits,
+} from "@/components/expeditions/ExpeditionSections";
 import { HomeInsight } from "@/components/home/HomeInsight";
-import { HomeMethod } from "@/components/home/HomeMethod";
-import { HomeUseCase } from "@/components/home/HomeUseCase";
-import { HomeWhyOpopa } from "@/components/home/HomeWhyOpopa";
-import { FinalCta } from "@/components/layout/FinalCta";
+import { getExpeditionCopy } from "@/content/expeditions";
 import { getDictionary } from "@/content/locales";
 import { getLocaleFromParams } from "@/i18n/config";
 import { createMetadata, websiteJsonLd } from "@/lib/seo";
@@ -26,10 +27,10 @@ export const revalidate = 180;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: localeParam } = await params;
   const locale = getLocaleFromParams(localeParam);
-  const dict = getDictionary(locale);
+  const { homeMeta } = getExpeditionCopy(locale);
   return createMetadata({
-    title: dict.home.meta.title,
-    description: dict.home.meta.description,
+    title: homeMeta.title,
+    description: homeMeta.description,
     path: "/",
     locale,
   });
@@ -43,19 +44,17 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <JsonLd data={websiteJsonLd(locale)} />
-      <HomeHero locale={locale} dict={dict} />
-      <HomeServices locale={locale} dict={dict} />
-      <HomeClientLogos dict={dict} />
-      <HomeCredibility dict={dict} />
-      <HomeSelectedWork locale={locale} dict={dict} />
-      <HomeUseCase dict={dict} />
-      <HomeIndustriesFit dict={dict} />
-      <HomeContext dict={dict} />
-      <HomeWhyOpopa dict={dict} />
-      <HomeIndustries locale={locale} dict={dict} />
-      <HomeMethod dict={dict} />
+      <ExpeditionHero locale={locale} />
+      <ExpeditionIntro locale={locale} />
+      <ExpeditionOffers locale={locale} />
+      <ExpeditionSectors locale={locale} />
+      <ExpeditionHubs locale={locale} />
+      <ExpeditionProcess locale={locale} />
+      <ExpeditionItinerary locale={locale} />
+      <ExpeditionLegacy locale={locale} />
       <HomeInsight locale={locale} dict={dict} />
-      <FinalCta locale={locale} dict={dict} />
+      <ExpeditionForm />
+      <PhotoCredits locale={locale} />
     </>
   );
 }

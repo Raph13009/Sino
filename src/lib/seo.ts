@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import {
   defaultLocale,
+  localeHtmlLang,
   localeOgLocale,
   localePath,
+  locales,
   type Locale,
 } from "@/i18n/config";
 import {
@@ -47,14 +49,11 @@ export function createMetadata({
 }: PageMetadataInput): Metadata {
   const localizedPath = localePath(locale, path);
   const url = absoluteUrl(localizedPath);
-  const enPath = languagePaths?.en ?? path;
-  const zhPath = languagePaths?.zh ?? path;
   const languages: Record<string, string> = {};
-  if (!languagePaths || languagePaths.en) {
-    languages.en = absoluteUrl(localePath("en", enPath));
-  }
-  if (!languagePaths || languagePaths.zh) {
-    languages["zh-Hans"] = absoluteUrl(localePath("zh", zhPath));
+  for (const l of locales) {
+    if (languagePaths && !languagePaths[l]) continue;
+    const key = l === "zh" ? "zh-Hans" : l;
+    languages[key] = absoluteUrl(localePath(l, languagePaths?.[l] ?? path));
   }
   const xDefault =
     languages.en ?? languages["zh-Hans"] ?? absoluteUrl(localePath("en", path));
@@ -80,8 +79,9 @@ export function createMetadata({
       url,
       siteName: siteConfig.legalName,
       locale: localeOgLocale[locale],
-      alternateLocale:
-        locale === "en" ? [localeOgLocale.zh] : [localeOgLocale.en],
+      alternateLocale: locales
+        .filter((l) => l !== locale)
+        .map((l) => localeOgLocale[l]),
       type,
       images: [
         {
@@ -131,7 +131,7 @@ export function organizationJsonLd() {
       "@type": "ContactPoint",
       contactType: "sales",
       email: siteConfig.email,
-      availableLanguage: ["English", "Chinese"],
+      availableLanguage: ["English", "French", "Chinese"],
     },
   };
 }
@@ -146,7 +146,7 @@ export function websiteJsonLd(locale: Locale = defaultLocale) {
     alternateName: siteConfig.name,
     url,
     description: siteConfig.description,
-    inLanguage: locale === "zh" ? "zh-Hans" : "en",
+    inLanguage: localeHtmlLang[locale],
     publisher: {
       "@id": `${url}/#organization`,
     },
@@ -246,7 +246,7 @@ export function articleJsonLd(
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
     image: absoluteUrl(input.image ?? siteConfig.ogImage),
-    inLanguage: locale === "zh" ? "zh-Hans" : "en",
+    inLanguage: localeHtmlLang[locale],
     author: isOrgAuthor
       ? { "@id": orgId }
       : {
