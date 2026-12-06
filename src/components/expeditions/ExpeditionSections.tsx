@@ -98,7 +98,7 @@ export function ExpeditionIntro({ locale }: P) {
             height={expeditionImages.intro.height}
             sizes="(max-width: 1380px) 100vw, 1380px"
             className="mt-16 md:mt-20"
-            frameClassName="aspect-[16/9] rounded-card md:aspect-[21/9]"
+            frameClassName="aspect-[4/1] rounded-card"
           />
         </Reveal>
       </Container>

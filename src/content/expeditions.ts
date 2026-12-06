@@ -13,9 +13,9 @@ export const expeditionImages = {
     height: 1125,
   },
   intro: {
-    src: "/images/china/shenzhen-tech-park.webp",
-    width: 2000,
-    height: 1329,
+    src: "/images/china/approach-shanghai-banner.webp",
+    width: 1024,
+    height: 256,
   },
   shanghai: {
     src: "/images/china/shanghai-pudong-night.webp",
@@ -142,7 +142,7 @@ const en: ExpeditionCopy = {
       "Business meetings and site visits, not sightseeing",
       "Structured debriefs so insights become priorities",
     ],
-    imageAlt: "Night view of the Shenzhen high-tech district seen from above",
+    imageAlt: "OPOPA Partners banner with Shanghai Pudong skyline at dusk",
   },
   offers: {
     eyebrow: "What we offer",
@@ -316,7 +316,7 @@ const fr: ExpeditionCopy = {
       "Rendez-vous professionnels et visites de sites, pas du tourisme",
       "Débriefings structurés pour transformer les observations en priorités",
     ],
-    imageAlt: "Vue nocturne du quartier high-tech de Shenzhen vue d'en haut",
+    imageAlt: "Bannière OPOPA Partners avec le skyline de Pudong à Shanghai au crépuscule",
   },
   offers: {
     eyebrow: "Nos offres",
@@ -483,7 +483,7 @@ const zh: ExpeditionCopy = {
     title: "不是旅行，而是为决策者设计的工作行程。",
     body: "中国在许多技术领域引领节奏。阅读报道并不等同于亲眼看到团队如何研发、交付与规模化。我们设计沉浸式行程，让欧洲高管与创新团队直接接触塑造这一节奏的企业、平台与人，并帮助他们把所见转化为决策。",
     points: ["围绕您的战略问题设计，而非标准行程", "商务会面与现场参观，而非观光", "结构化复盘，把洞察转化为优先事项"],
-    imageAlt: "俯瞰夜晚的深圳高新区",
+    imageAlt: "OPOPA Partners 横幅，背景为黄昏时分的上海浦东天际线",
   },
   offers: {
     eyebrow: "我们的服务",
