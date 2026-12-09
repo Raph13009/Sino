@@ -42,7 +42,7 @@ const en: ChinaNetworkCopy = {
       },
       {
         name: "TaishanXD",
-        href: "https://www.taishanxd.com",
+        href: "https://www.taishanxd.cn/europe/",
         hrefLabel: "TaishanXD",
         places: "China technology and industry",
         body: "TaishanXD works in investment, incubation and international business development. Public coverage of the firm goes back to its early-stage investing in Chinese technology companies. With TaishanXD we are screening robotics, industrial automation and intelligent hardware, judging European applications, and shaping sector delegations in both directions.",
@@ -94,7 +94,7 @@ const fr: ChinaNetworkCopy = {
       },
       {
         name: "TaishanXD",
-        href: "https://www.taishanxd.com",
+        href: "https://www.taishanxd.cn/europe/",
         hrefLabel: "TaishanXD",
         places: "Technologie et industrie en Chine",
         body: "TaishanXD intervient dans l'investissement, l'incubation et le développement international. La couverture publique du cabinet remonte à ses investissements early-stage dans des entreprises technologiques chinoises. Avec TaishanXD, nous analysons la robotique, l'automatisation industrielle et le hardware intelligent, évaluons les applications européennes et préparons des délégations sectorielles dans les deux sens.",
@@ -146,7 +146,7 @@ const zh: ChinaNetworkCopy = {
       },
       {
         name: "TaishanXD",
-        href: "https://www.taishanxd.com",
+        href: "https://www.taishanxd.cn/europe/",
         hrefLabel: "TaishanXD",
         places: "中国科技与产业",
         body: "TaishanXD 从事投资、孵化与国际业务拓展。公开报道可以追溯到其对中国科技企业的早期投资。我们与 TaishanXD 一起筛选机器人、工业自动化和智能硬件，判断欧洲应用，并设计双向的行业代表团。",

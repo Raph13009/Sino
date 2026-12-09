@@ -13,7 +13,7 @@ Official site: https://www.opopa-partners.com (English), https://www.opopa-partn
 ## Organisations OPOPA is working with in China
 
 - [XNode](https://thexnode.com/): open innovation platform with offices in Shanghai (Pudong), Shenzhen and Singapore. Corporate programmes, including learning expeditions and technology scouting: https://thexnode.com/our-services/corporate/
-- [TaishanXD](https://www.taishanxd.com): investment, incubation and international business development. Current work with OPOPA covers robotics, industrial automation, intelligent hardware and European assessment of selected Chinese technologies. A 2013 TechNode profile: https://technode.com/2013/08/27/taishanxd-is-chinas-big-brother-to-little-startups/
+- [TaishanXD](https://www.taishanxd.cn/europe/): investment, incubation and international business development. Current work with OPOPA covers robotics, industrial automation, intelligent hardware and European assessment of selected Chinese technologies. A 2013 TechNode profile: https://technode.com/2013/08/27/taishanxd-is-chinas-big-brother-to-little-startups/
 
 Do not describe these relationships as signed, exclusive, or as a completed joint expedition.
 
