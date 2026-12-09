@@ -90,3 +90,11 @@ GSC via Composio: free for this workflow. No Ahrefs/Semrush.
 - Cover: Unsplash industrial technicians photo, shared with CMS SA; industrial-equipment SEO description tightened for 2027 readiness.
 - Themes A (advanced manufacturing relocation) and C (AI sales automation consulting) left for a later run.
 - Team email sent to raphael@ + max@.
+
+### 2026-12-09 — Autonomous Insight (China learning expedition)
+
+- Skill run: GSC 14d/28d + GA4 through 2026-12-07. Non-brand volume (greentech, AI sales automation, relocation, China market-entry workplan) already has an Insight.
+- Selected theme: what a China learning expedition should include for a European industrial team. No dedicated Insight; homepage is now expedition-led.
+- Published EN+ZH `china-learning-expedition-for-european-companies` (`translation_group` china-learning-expedition-001), CTA None.
+- Cover: Unsplash Shanghai photograph, shared with the CMS reader. Live EN and ZH return 200. French URL 307s to English.
+- Team email sent to raphael@ + max@. Newsletter blast skipped: production `NEWSLETTER_BROADCAST_SECRET` was not available locally (Vercel CLI challenge).
