@@ -43,6 +43,29 @@ export function middleware(request: NextRequest) {
     return applyIndexHeaders(new NextResponse(null, { status: 404 }));
   }
 
+  // Unlisted executive presentation. One English URL, outside locale chrome.
+  const prefixedPresentation = pathname.match(
+    /^\/(?:en|fr|zh)\/partnerships(\/.*)?$/,
+  );
+  if (prefixedPresentation) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/partnerships${prefixedPresentation[1] ?? ""}`;
+    const response = NextResponse.redirect(url, 308);
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return response;
+  }
+
+  if (pathname === "/partnerships" || pathname.startsWith("/partnerships/")) {
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-locale", "en");
+    requestHeaders.set("x-opopa-presentation", "1");
+    const response = NextResponse.next({
+      request: { headers: requestHeaders },
+    });
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return response;
+  }
+
   const segments = pathname.split("/").filter(Boolean);
   const maybeLocale = segments[0];
 

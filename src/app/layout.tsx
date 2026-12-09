@@ -78,6 +78,7 @@ export default async function RootLayout({
   const headerList = await headers();
   const locale = (headerList.get("x-locale") as Locale | null) ?? "en";
   const lang = localeHtmlLang[locale] ?? "en";
+  const presentation = headerList.get("x-opopa-presentation") === "1";
 
   return (
     <html
@@ -92,8 +93,8 @@ export default async function RootLayout({
         <GoogleAnalyticsConsentDefaults />
         <SmoothScroll>
           {children}
-          {isVercelAnalyticsEnabled() ? <Analytics /> : null}
-          <GoogleAnalytics />
+          {!presentation && isVercelAnalyticsEnabled() ? <Analytics /> : null}
+          {presentation ? null : <GoogleAnalytics />}
         </SmoothScroll>
       </body>
     </html>

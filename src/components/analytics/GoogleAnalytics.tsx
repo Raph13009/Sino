@@ -43,15 +43,22 @@ export function GoogleAnalytics() {
   const pathname = usePathname();
   const measurementId = getGaMeasurementId();
   const enabled = isGaEnabled() && Boolean(measurementId);
+  const presentation = pathname.startsWith("/partnerships");
 
   useEffect(() => {
-    if (!enabled || !measurementId || typeof window.gtag !== "function") return;
+    if (
+      !enabled ||
+      presentation ||
+      !measurementId ||
+      typeof window.gtag !== "function"
+    )
+      return;
     trackEvent("page_view", buildPageViewParams(pathname));
     trackAiReferralLanding(pathname);
-  }, [enabled, measurementId, pathname]);
+  }, [enabled, measurementId, pathname, presentation]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || presentation) return;
 
     const onClick = (event: MouseEvent) => {
       const target = event.target;
@@ -99,9 +106,9 @@ export function GoogleAnalytics() {
 
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [enabled, pathname]);
+  }, [enabled, pathname, presentation]);
 
-  if (!enabled || !measurementId) return null;
+  if (!enabled || !measurementId || presentation) return null;
 
   const onReady = () => {
     const stored = readStoredAnalyticsConsent();
