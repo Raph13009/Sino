@@ -161,10 +161,10 @@
 }
 
 @media print {
-  :global(html),
-  :global(body),
-  :global(html.lenis),
-  :global(html.lenis-smooth) {
+  :global(html):has(.deck),
+  :global(body):has(.deck),
+  :global(html.lenis):has(.deck),
+  :global(html.lenis-smooth):has(.deck) {
     height: auto !important;
     overflow: visible !important;
     background: #fff !important;
