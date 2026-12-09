@@ -120,7 +120,7 @@ const en: ExpeditionCopy = {
   homeMeta: {
     title: "OPOPA Partners | Learning Expeditions & Business Delegations in China",
     description:
-      "Tailor-made learning expeditions and business delegations connecting European companies with China's leading innovation ecosystems.",
+      "China learning expeditions, business delegations and technology scouting in Shanghai, Shenzhen, Beijing and Hangzhou for European companies.",
   },
   hero: {
     eyebrow: "Europe × China innovation",
@@ -178,7 +178,7 @@ const en: ExpeditionCopy = {
     body: "Programmes are built around one or two sectors, so every visit serves the same strategic question.",
     items: [
       { title: "Artificial intelligence", body: "Applied AI in industry, services and consumer products." },
-      { title: "Robotics & automation", body: "From industrial automation to service and humanoid robotics." },
+      { title: "Robotics & automation", body: "Industrial automation, inspection, grippers and service robotics. We are screening Chinese companies in this field with TaishanXD." },
       { title: "Advanced manufacturing", body: "Smart factories, supply chains and rapid prototyping." },
       { title: "Energy & cleantech", body: "Storage, renewables and energy management." },
       { title: "Mobility", body: "Electric vehicles, batteries and intelligent transport." },
@@ -189,7 +189,7 @@ const en: ExpeditionCopy = {
   hubs: {
     eyebrow: "Destinations",
     title: "Four innovation hubs, one programme",
-    note: "Destinations and visits depend on your objectives and on the real availability of our local partners. Nothing is promised in advance.",
+    note: "Cities and visits follow your objectives and the organisations available on the dates.",
     items: [
       { id: "shanghai", city: "Shanghai", focus: "International business hub: corporate innovation, finance, life sciences, advanced industry.", alt: "Shanghai Pudong skyline across the Huangpu River at night" },
       { id: "shenzhen", city: "Shenzhen", focus: "Hardware and electronics capital: prototyping, robotics, consumer technology.", alt: "Interior of the Huaqiangbei electronics market in Shenzhen" },
@@ -210,7 +210,7 @@ const en: ExpeditionCopy = {
   itinerary: {
     eyebrow: "Example programme",
     title: "A 5-day expedition, Shanghai and Shenzhen",
-    note: "Illustrative example only. Every programme is customised, and visits depend on partner availability.",
+    note: "A sample five-day shape for Shanghai and Shenzhen. The agenda is written for your brief, and each visit is confirmed with the host.",
     dayLabel: "Day",
     days: [
       { title: "Shanghai: framing", body: "Arrival, briefing on the Chinese innovation landscape and workshop on the group's objectives." },
@@ -222,7 +222,7 @@ const en: ExpeditionCopy = {
   },
   approach: {
     eyebrow: "Why OPOPA Partners",
-    title: "A business and innovation partner, not a travel agency",
+    title: "A partner for the professional programme",
     items: [
       { title: "Europe–China perspective", body: "We work from Europe and understand what European leaders need to take away." },
       { title: "Local partners", body: "We build each programme with partners on the ground rather than selling a fixed catalogue." },
@@ -271,9 +271,10 @@ const en: ExpeditionCopy = {
       { q: "What is a learning expedition in China?", a: "A learning expedition is an immersive business programme: executives and innovation teams meet companies, platforms and experts on site to understand how innovation works in China, then analyse what it means for their own strategy." },
       { q: "How is it different from a business trip or a tour?", a: "The agenda is built around your strategic questions. Time is spent in meetings, site visits and structured debriefs. It is not a tourist programme." },
       { q: "Which cities and sectors can be covered?", a: "Shanghai, Shenzhen, Beijing and Hangzhou, across AI, robotics, advanced manufacturing, energy, mobility, retail and emerging technologies. The final scope depends on your objectives and on partner availability." },
-      { q: "Can you guarantee meetings with specific Chinese companies?", a: "No. We approach relevant organisations through our local partners and tell you honestly what is realistic. Access to a given company cannot be guaranteed." },
+      { q: "How are company meetings arranged?", a: "We approach relevant organisations through the teams we work with in China, including XNode and TaishanXD, and confirm each meeting with the host before it is on the agenda." },
       { q: "How long does a programme last and who is it for?", a: "Most programmes run from 4 to 7 days. They are designed for executives, innovation and strategy teams, clusters, associations and schools." },
       { q: "Do you also organise business delegations for clusters or associations?", a: "Yes. Industry and business delegations follow a shared agenda, with the option of individual meetings for members." },
+      { q: "What does the professional programme include?", a: "Needs assessment, sector research, programme design, visit coordination, meetings once a host has accepted, matchmaking, bilingual coordination and a written debrief. Flights, hotels, visas and insurance are quoted separately." },
     ],
   },
   cta: {
@@ -294,7 +295,7 @@ const fr: ExpeditionCopy = {
   homeMeta: {
     title: "OPOPA Partners | Learning expeditions et délégations d'affaires en Chine",
     description:
-      "Learning expeditions et délégations d'affaires sur mesure, pour relier les entreprises européennes aux grands écosystèmes d'innovation chinois.",
+      "Learning expeditions, délégations d'affaires et technology scouting à Shanghai, Shenzhen, Pékin et Hangzhou pour les entreprises européennes.",
   },
   hero: {
     eyebrow: "Innovation Europe × Chine",
@@ -352,7 +353,7 @@ const fr: ExpeditionCopy = {
     body: "Chaque programme se concentre sur un ou deux secteurs, pour que toutes les visites servent la même question stratégique.",
     items: [
       { title: "Intelligence artificielle", body: "IA appliquée à l'industrie, aux services et aux produits grand public." },
-      { title: "Robotique et automatisation", body: "De l'automatisation industrielle à la robotique de service et humanoïde." },
+      { title: "Robotique et automatisation", body: "Automatisation industrielle, inspection, préhension et robotique de service. Nous analysons des entreprises chinoises de ce secteur avec TaishanXD." },
       { title: "Industrie avancée", body: "Usines intelligentes, chaînes d'approvisionnement et prototypage rapide." },
       { title: "Énergie et cleantech", body: "Stockage, renouvelables et gestion de l'énergie." },
       { title: "Mobilité", body: "Véhicules électriques, batteries et transport intelligent." },
@@ -363,7 +364,7 @@ const fr: ExpeditionCopy = {
   hubs: {
     eyebrow: "Destinations",
     title: "Quatre pôles d'innovation, un seul programme",
-    note: "Les destinations et visites dépendent de vos objectifs et de la disponibilité réelle de nos partenaires locaux. Rien n'est promis à l'avance.",
+    note: "Les villes et les visites suivent vos objectifs et les organisations disponibles à ces dates.",
     items: [
       { id: "shanghai", city: "Shanghai", focus: "Pôle d'affaires international : innovation corporate, finance, sciences de la vie, industrie avancée.", alt: "Skyline de Pudong à Shanghai de nuit, de l'autre côté du Huangpu" },
       { id: "shenzhen", city: "Shenzhen", focus: "Capitale du hardware et de l'électronique : prototypage, robotique, technologies grand public.", alt: "Intérieur du marché électronique de Huaqiangbei à Shenzhen" },
@@ -384,7 +385,7 @@ const fr: ExpeditionCopy = {
   itinerary: {
     eyebrow: "Exemple de programme",
     title: "Une expédition de 5 jours, Shanghai et Shenzhen",
-    note: "Exemple purement illustratif. Chaque programme est personnalisé, et les visites dépendent de la disponibilité des partenaires.",
+    note: "Forme type de cinq jours pour Shanghai et Shenzhen. L'agenda est écrit pour votre brief, et chaque visite est confirmée avec l'hôte.",
     dayLabel: "Jour",
     days: [
       { title: "Shanghai : cadrage", body: "Arrivée, présentation du paysage d'innovation chinois et atelier sur les objectifs du groupe." },
@@ -396,7 +397,7 @@ const fr: ExpeditionCopy = {
   },
   approach: {
     eyebrow: "Pourquoi OPOPA Partners",
-    title: "Un partenaire business et innovation, pas une agence de voyages",
+    title: "Un partenaire pour le programme professionnel",
     items: [
       { title: "Regard Europe–Chine", body: "Nous travaillons depuis l'Europe et savons ce que les dirigeants européens doivent en retirer." },
       { title: "Partenaires locaux", body: "Chaque programme est construit avec des partenaires sur place, sans catalogue figé." },
@@ -445,9 +446,10 @@ const fr: ExpeditionCopy = {
       { q: "Qu'est-ce qu'une learning expedition en Chine ?", a: "Une learning expedition est un programme business immersif : dirigeants et équipes innovation rencontrent sur place des entreprises, plateformes et experts pour comprendre comment l'innovation fonctionne en Chine, puis analysent ce que cela change pour leur stratégie." },
       { q: "En quoi est-ce différent d'un voyage d'affaires ou d'un circuit ?", a: "L'agenda est construit autour de vos questions stratégiques. Le temps est consacré à des rendez-vous, des visites de sites et des débriefings structurés. Ce n'est pas un programme touristique." },
       { q: "Quelles villes et quels secteurs peuvent être couverts ?", a: "Shanghai, Shenzhen, Pékin et Hangzhou, dans l'IA, la robotique, l'industrie avancée, l'énergie, la mobilité, le retail et les technologies émergentes. Le périmètre final dépend de vos objectifs et de la disponibilité des partenaires." },
-      { q: "Pouvez-vous garantir des rendez-vous avec des entreprises chinoises précises ?", a: "Non. Nous sollicitons les organisations pertinentes via nos partenaires locaux et vous disons honnêtement ce qui est réaliste. L'accès à une entreprise donnée ne peut pas être garanti." },
+      { q: "Comment les rendez-vous en entreprise sont-ils organisés ?", a: "Nous sollicitons les organisations pertinentes via les équipes avec lesquelles nous travaillons en Chine, dont XNode et TaishanXD, et confirmons chaque rendez-vous avec l'hôte avant de l'inscrire à l'agenda." },
       { q: "Combien de temps dure un programme et à qui s'adresse-t-il ?", a: "La plupart des programmes durent de 4 à 7 jours. Ils s'adressent aux dirigeants, équipes innovation et stratégie, clusters, associations et écoles." },
       { q: "Organisez-vous aussi des délégations d'affaires pour clusters ou associations ?", a: "Oui. Les délégations sectorielles et d'affaires suivent un agenda commun, avec la possibilité de rendez-vous individuels pour les membres." },
+      { q: "Que comprend le programme professionnel ?", a: "Cadrage du besoin, recherche sectorielle, conception du programme, coordination des visites, rendez-vous une fois l'hôte d'accord, mises en relation, coordination bilingue et débrief écrit. Vols, hôtels, visas et assurance sont chiffrés à part." },
     ],
   },
   cta: {
@@ -467,7 +469,7 @@ const zh: ExpeditionCopy = {
   },
   homeMeta: {
     title: "OPOPA Partners | 中国学习考察与商务代表团",
-    description: "量身定制的学习考察与商务代表团，连接欧洲企业与中国领先的创新生态。",
+    description: "面向欧洲企业的中国学习考察、商务代表团与技术搜寻，覆盖上海、深圳、北京和杭州。",
   },
   hero: {
     eyebrow: "欧洲 × 中国创新",
@@ -519,7 +521,7 @@ const zh: ExpeditionCopy = {
     body: "每个行程聚焦一到两个行业，让所有参观服务于同一个战略问题。",
     items: [
       { title: "人工智能", body: "工业、服务与消费产品中的 AI 应用。" },
-      { title: "机器人与自动化", body: "从工业自动化到服务机器人与人形机器人。" },
+      { title: "机器人与自动化", body: "工业自动化、检测、夹爪与服务机器人。我们正与 TaishanXD 一起筛选这一领域的中国企业。" },
       { title: "先进制造", body: "智能工厂、供应链与快速原型。" },
       { title: "能源与清洁技术", body: "储能、可再生能源与能源管理。" },
       { title: "出行", body: "电动车、电池与智能交通。" },
@@ -530,7 +532,7 @@ const zh: ExpeditionCopy = {
   hubs: {
     eyebrow: "目的地",
     title: "四大创新枢纽，一个完整行程",
-    note: "目的地与参观安排取决于您的目标以及当地合作伙伴的实际档期，我们不会预先承诺。",
+    note: "城市与拜访跟随您的目标，以及这些日期可以安排的机构。",
     items: [
       { id: "shanghai", city: "上海", focus: "国际商务枢纽：企业创新、金融、生命科学、先进产业。", alt: "夜晚黄浦江对岸的上海浦东天际线" },
       { id: "shenzhen", city: "深圳", focus: "硬件与电子之都：原型开发、机器人、消费科技。", alt: "深圳华强北电子市场内景" },
@@ -551,7 +553,7 @@ const zh: ExpeditionCopy = {
   itinerary: {
     eyebrow: "行程示例",
     title: "5 天考察：上海与深圳",
-    note: "仅为示例。每个行程均为定制，参观安排取决于合作伙伴档期。",
+    note: "上海与深圳的五日示例。议程按您的任务书写，每次拜访均与接待方确认。",
     dayLabel: "第",
     days: [
       { title: "上海：对齐目标", body: "抵达，介绍中国创新格局，并围绕团队目标开展工作坊。" },
@@ -563,7 +565,7 @@ const zh: ExpeditionCopy = {
   },
   approach: {
     eyebrow: "为什么选择 OPOPA Partners",
-    title: "商务与创新合作伙伴，而非旅行社",
+    title: "专业项目的合作伙伴",
     items: [
       { title: "欧中双重视角", body: "我们从欧洲出发，了解欧洲管理者真正需要带走什么。" },
       { title: "本地合作伙伴", body: "每个行程都与当地合作伙伴共同打造，而非销售固定目录。" },
@@ -612,9 +614,10 @@ const zh: ExpeditionCopy = {
       { q: "什么是中国学习考察？", a: "学习考察是一种沉浸式商务行程：高管与创新团队在当地会见企业、平台与专家，了解中国的创新如何运作，并分析其对自身战略的意义。" },
       { q: "与商务出差或旅游团有何不同？", a: "议程围绕您的战略问题设计，时间用于会面、现场参观与结构化复盘，而不是观光。" },
       { q: "可以覆盖哪些城市和行业？", a: "上海、深圳、北京与杭州，涵盖 AI、机器人、先进制造、能源、出行、零售与新兴技术。最终范围取决于您的目标与合作伙伴档期。" },
-      { q: "能否保证与特定中国企业会面？", a: "不能。我们通过当地合作伙伴联系相关机构，并如实告知可行性。无法保证接触某一特定企业。" },
+      { q: "企业会面如何安排？", a: "我们通过在中国合作的团队联系相关机构，包括 XNode 和 TaishanXD，并在写入议程之前与接待方确认每次会面。" },
       { q: "行程多长，适合哪些人？", a: "多数行程为 4 至 7 天，适合高管、创新与战略团队、产业集群、协会与学校。" },
       { q: "是否也为集群或协会组织商务代表团？", a: "是的。行业与商务代表团遵循共同议程，并可为成员安排个别会面。" },
+      { q: "专业项目包含什么？", a: "需求梳理、行业研究、行程设计、拜访协调、接待方同意后的会面、对接、双语协调和书面复盘。机票、酒店、签证和保险单独报价。" },
     ],
   },
   cta: {

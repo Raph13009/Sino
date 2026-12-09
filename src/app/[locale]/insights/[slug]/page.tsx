@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { FinalCta } from "@/components/layout/FinalCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -22,6 +22,7 @@ import {
   getInsightBySlug,
   getRelatedInsights,
   getTranslation,
+  hasNativeInsight,
 } from "@/lib/insights/service";
 import {
   articleJsonLd,
@@ -36,9 +37,17 @@ type Props = {
 export const revalidate = 180;
 export const dynamicParams = true;
 
+async function redirectUntranslatedFrenchArticle(locale: ReturnType<typeof getLocaleFromParams>, slug: string) {
+  if (locale !== "fr") return;
+  if (await hasNativeInsight("fr", slug)) return;
+  // Temporary: French articles are expected to return. Do not use a permanent redirect.
+  redirect(`/insights/${slug}`);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: localeParam, slug } = await params;
   const locale = getLocaleFromParams(localeParam);
+  await redirectUntranslatedFrenchArticle(locale, slug);
   const insight = await getInsightBySlug(locale, slug);
   if (!insight) {
     return { robots: { index: false, follow: false } };
@@ -75,6 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function InsightArticlePage({ params }: Props) {
   const { locale: localeParam, slug } = await params;
   const locale = getLocaleFromParams(localeParam);
+  await redirectUntranslatedFrenchArticle(locale, slug);
   const dict = getDictionary(locale);
   const insight = await getInsightBySlug(locale, slug);
   if (!insight) notFound();

@@ -7,6 +7,7 @@ import {
   ExpeditionItinerary,
   ExpeditionLegacy,
   ExpeditionOffers,
+  ExpeditionPartners,
   ExpeditionProcess,
   ExpeditionSectors,
 } from "@/components/expeditions/ExpeditionSections";
@@ -48,6 +49,7 @@ export default async function HomePage({ params }: Props) {
       <ExpeditionOffers locale={locale} />
       <ExpeditionSectors locale={locale} />
       <ExpeditionHubs locale={locale} />
+      <ExpeditionPartners locale={locale} />
       <ExpeditionProcess locale={locale} />
       <ExpeditionItinerary locale={locale} />
       <ExpeditionLegacy locale={locale} />

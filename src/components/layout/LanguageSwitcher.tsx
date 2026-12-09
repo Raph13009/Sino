@@ -28,6 +28,12 @@ export function LanguageSwitcher({
   const activeLocale = getLocaleFromPathname(pathname);
   const { insightAlternates } = useLocale();
   const mappedAlternate = insightAlternates[pathname];
+  const isInsightArticle = /^(\/(fr|zh))?\/insights\/[^/]+$/.test(
+    pathname.replace(/\/$/, ""),
+  );
+  const visibleLocales = locales.filter(
+    (locale) => !(locale === "fr" && isInsightArticle),
+  );
 
   return (
     <div
@@ -38,7 +44,7 @@ export function LanguageSwitcher({
       role="navigation"
       aria-label="Language"
     >
-      {locales.map((locale, index) => {
+      {visibleLocales.map((locale, index) => {
         const mappedLocale = activeLocale === "en" ? "zh" : "en";
         // Insight articles only exist in en/zh: use their mapped counterpart.
         const useMapped =

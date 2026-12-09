@@ -5,7 +5,7 @@ export const siteConfig = {
   legalName: "OPOPA Partners",
   tagline: "Markets in Sync",
   description:
-    "Tailor-made learning expeditions and business delegations connecting European companies with China's leading innovation ecosystems.",
+    "OPOPA Partners connects European and Chinese businesses through learning expeditions, technology partnerships and international business development, with a presence in France and China.",
   /** Canonical origin. Not taken from env; preview/localhost must never leak. */
   url: PRODUCTION_SITE_URL,
   locale: "en",
@@ -13,7 +13,7 @@ export const siteConfig = {
   defaultLocale: "en" as const,
   /** Public contact used in the footer, contact page, schema and legal pages. */
   email: "contact@opopa-partners.com",
-  /** French micro-entrepreneur SIRET, confirmed. */
+  /** SIRET confirmed. Legal form is not confirmed, so it is not published. */
   siret: "92011864300021",
   /** Company LinkedIn, footer, contact page. Founders keep personal URLs below. */
   companyLinkedIn: "https://www.linkedin.com/company/opopa-partners",

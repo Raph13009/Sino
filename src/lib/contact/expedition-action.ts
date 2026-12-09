@@ -102,6 +102,7 @@ export async function submitExpeditionForm(
         company: d.company,
         email: d.email,
         country: d.country,
+        projectType: "Delegation to China",
         industry: "Learning expedition",
         phone: "",
         message,

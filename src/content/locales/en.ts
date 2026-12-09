@@ -3,7 +3,7 @@ export const en = {
     name: "OPOPA",
     tagline: "Markets in Sync",
     description:
-      "Tailor-made learning expeditions and business delegations connecting European companies with China's leading innovation ecosystems.",
+      "OPOPA Partners connects European and Chinese businesses through learning expeditions, technology partnerships and international business development.",
   },
 
   common: {
@@ -88,9 +88,9 @@ export const en = {
 
   cta: {
     eyebrow: "Next step",
-    title: "Ready to connect Asia to Europe?",
+    title: "Ready to scope a delegation or a European mandate?",
     description:
-      "Tell us what you manufacture and which European markets you are considering. We will discuss how commercial development and local support fit your goals.",
+      "Tell us the decision you need to make. We will reply with the next step.",
     label: "Discuss with us",
   },
 
@@ -294,14 +294,14 @@ export const en = {
 
   servicesPage: {
     meta: {
-      title: "Commercial Development & Local Support in Europe | OPOPA",
+      title: "European Commercial Development | OPOPA Partners",
       description:
-        "Your operating partner for Europe: commercial development and local support for Chinese industrial and green-tech companies.",
+        "Market assessment, sales representation, distributor search and specialist coordination in Europe, including follow-up after a China delegation.",
     },
-    eyebrow: "What we can do",
-    title: "What we can do",
+    eyebrow: "Europe",
+    title: "Commercial development in Europe",
     description:
-      "Two main areas: commercial development in Europe, and local support in Europe.",
+      "When a delegation or a technology screen needs a commercial next step, this is the work: market assessment, customer and distributor identification, local representation and specialist coordination.",
     primaryCta: "Explore what we can do",
     secondaryCta: "Discuss with us",
     pillarsIntro: "Our two main areas",
@@ -418,44 +418,44 @@ export const en = {
 
   about: {
     meta: {
-      title: "About OPOPA | Your Operating Partner for Europe",
+      title: "About OPOPA Partners | China and Europe",
       description:
-        "Who OPOPA is: your operating partner for Europe — commercial development and local support for Chinese industrial and greentech companies.",
+        "OPOPA Partners connects European and Chinese businesses through learning expeditions, technology partnerships and international business development. The founders work between France and China.",
     },
     eyebrow: "About",
-    title: "Built between China and Europe.",
-    lead: "Your operating partner for Europe: reach European projects and clients and get access to local support and local experts.",
-    caption: "China → Europe / Industrial expansion",
+    title: "Built between France and China.",
+    lead: "OPOPA Partners connects European and Chinese businesses through learning expeditions, technology partnerships and international business development.",
+    caption: "France and China",
     why: {
       number: "02",
       eyebrow: "Why we exist",
-      title: "Europe needs local presence, not decks alone.",
+      title: "A team between France and China.",
       paragraphs: [
-        "Chinese industrial companies expanding into Europe often find that buyers move differently, sales cycles run longer, and local specialists matter. Commercial presence has to be credible on the ground.",
-        "OPOPA fills that gap: you set the targets, we find and approach them in Europe, backed by local specialists and our network — and you decide what comes next.",
-        "OPOPA Partners is part of the ESSEC Ventures incubator.",
+        "Learning expeditions and business delegations are the primary work: sector research, company visits, technology scouting and matchmaking in China, and Chinese delegations to France and Europe. A delegation can lead to a later, separately scoped commercial assignment in Europe.",
+        "In China we are working with XNode, an open innovation platform in Shanghai, Shenzhen and Singapore, on expedition design, company identification and matchmaking. We are working with TaishanXD, an investment and incubation firm, on robotics, industrial automation and the European reading of selected Chinese technologies.",
+        "The founders' academic networks include ESSEC, CentraleSupélec, ESCP, KEDGE and Paris-Saclay, and they know the incubators around them, including ESSEC Ventures, Station F and 21st by CentraleSupélec. OPOPA Partners is part of the ESSEC Ventures incubator. Legal and regulatory work is coordinated with external specialists. The professional programme is scoped separately from flights, hotels, visas and insurance.",
       ],
     },
     bridge: {
       number: "03",
       eyebrow: "Our position",
-      title: "Your operating partner for Europe.",
+      title: "What the work looks like.",
       paragraphs: [
-        "OPOPA is the operating partner for Chinese industrial and green-tech companies seeking a serious path into European markets.",
-        "The work sits between consulting and operations: commercial development in Europe, local support and local experts — with results you see and decisions that stay yours.",
+        "A European group travels to China to understand a sector and meet the companies that matter for that brief. A Chinese technology company comes the other way, to meet customers, distributors and industrial partners in France and Europe.",
+        "European commercial development covers market assessment, customer and distributor identification, local representation and the coordination of independent specialists.",
       ],
       points: [
         {
-          title: "Commercial development in Europe",
-          body: "You set the targets. We find and approach them in Europe, backed by local specialists and our network.",
+          title: "Learning expeditions and delegations",
+          body: "Programmes in Shanghai, Shenzhen, Beijing and Hangzhou, and Chinese delegations to France and Europe.",
         },
         {
-          title: "Local support in Europe",
-          body: "Access local support and local experts for after-sales, maintenance, spare parts, warehousing and specialist work.",
+          title: "Technology scouting",
+          body: "Company identification, visits and a written view of European applications, with the teams we work with in China.",
         },
         {
-          title: "You stay in control",
-          body: "You see every result and decide what comes next. Commercial ownership stays with you.",
+          title: "European commercial development",
+          body: "Assessment, activation and follow-up, scoped on its own when a delegation needs a commercial next step.",
         },
       ],
     },
@@ -464,10 +464,10 @@ export const en = {
       eyebrow: "Team",
       title: "The founders.",
       description:
-        "OPOPA is built by co-founders working across the China–Europe corridor, with one foot in European commercial reality and one in the practical needs of Chinese industrial expansion.",
+        "Raphael Levy leads the European side from France. Max Marchesseau Laskar leads the China side.",
       selectedWork: {
         label: "Selected work",
-        body: "See examples of market development and consulting projects delivered by members of our team in European markets.",
+        body: "Technology screening with TaishanXD, and earlier commercial work in Europe.",
         cta: "Explore Our Work",
       },
       video: {
@@ -486,8 +486,8 @@ export const en = {
           role: "Co-founder",
           focus: "Asia",
           bio: [
-            "Works from the Asian side of OPOPA’s model: understanding Chinese industrial companies’ expansion goals and what they need in order to enter European markets effectively.",
-            "Focuses on building a practical bridge between market ambition and commercial execution across the China–Europe corridor.",
+            "Co-founder, Asia. He has lived and worked in China, and leads Chinese relationships, industrial opportunities and local coordination.",
+            "His background includes industrial sales for a Chinese manufacturer in Suzhou, and studies at ESCP covering sustainability and entrepreneurship.",
           ],
           linkedIn: "https://www.linkedin.com/in/max-marchesseau-laskar/",
           linkedInLabel: "LinkedIn",
@@ -499,8 +499,8 @@ export const en = {
           role: "Co-founder",
           focus: "Europe",
           bio: [
-            "Works from the European side of OPOPA’s model: how industrial buyers evaluate suppliers, how commercial cycles actually unfold, and what Chinese companies need in order to be taken seriously on the ground.",
-            "Focuses on practical market-entry and commercial execution, connecting strategy to sales capability, local expertise and follow-through.",
+            "Co-founder, Europe, based in France. He leads European business development, client acquisition, technology scouting, meetings and partnerships.",
+            "KEDGE, ESSEC and CentraleSupélec. BoostAI, his separate digital practice, covers web applications, automation and AI integrations.",
           ],
           linkedIn: "https://www.linkedin.com/in/raphael-levy-london/",
           linkedInLabel: "LinkedIn",
@@ -544,15 +544,25 @@ export const en = {
 
   ourWork: {
     meta: {
-      title: "Our Work | Industrial Market Research & Consulting Experience",
+      title: "Our Work | Technology Screening and Commercial Experience | OPOPA",
       description:
-        "Selected projects by OPOPA team members: industrial market development in Belgium and Spain, and business consulting in France and the UK.",
+        "A robotics and industrial technology screen with TaishanXD, and earlier European commercial work for a Chinese lifting-equipment manufacturer.",
     },
     eyebrow: "Our Work",
     title: "Our Work",
-    headline: "Selected Projects. Real Experience.",
+    headline: "Research and commercial experience.",
     subtitle:
-      "Examples of market development and consulting projects delivered by members of our team in European markets.",
+      "A current technology screen with TaishanXD, earlier industrial commercial work in Europe, and separate digital delivery.",
+    research: {
+      eyebrow: "Current research",
+      title: "Chinese robotics and industrial technology",
+      body: "With TaishanXD we screened 12 Chinese technology companies and took six into a deeper European assessment, presented at a working meeting on 9 December 2026. The technologies included underwater hull-inspection and cleaning robots, dexterous hands, façade-cleaning robots, automated EV charging, industrial grippers and intelligent cleaning systems. Companies in that screen included SEAHI Robotics, Linkerbot, Wisson Robotics and Jodell Robotics. The work covered European market potential, competition, product readiness, regulatory questions, customer segments and distribution. These companies illustrate the research. They are not representation mandates.",
+      points: [
+        "12 companies screened, 6 researched in more depth",
+        "European applications, competition, customers and distribution",
+        "A basis for sector delegations and later commercial assignments",
+      ],
+    },
     relatedExperience: {
       label: "Related experience",
       body: "Industrial market development: from customer identification to on-site technical assessments in European markets.",
@@ -560,9 +570,9 @@ export const en = {
     },
     cta: {
       eyebrow: "Next step",
-      title: "Discuss Your European Market Plans",
+      title: "Discuss a delegation or a European mandate",
       description:
-        "Tell us about your products, target markets and commercial priorities.",
+        "Tell us the decision you need to make. We will reply with the next step.",
       label: "Discuss with us",
     },
     labels: {
@@ -579,16 +589,16 @@ export const en = {
     },
     industrial: {
       id: "industrial-market-development",
-      title: "Industrial Market Development in Belgium & Spain",
-      category: "Industrial Equipment / Market Research & Business Development",
-      geography: "Belgium & Spain",
-      client: "Anonymous industrial lifting equipment company",
+      title: "European commercial development for a Chinese lifting-equipment manufacturer",
+      category: "Industrial equipment / commercial development",
+      geography: "Three European markets, including Belgium and Spain",
+      client: "Chinese manufacturer of industrial lifting equipment",
       evidenceMapCaption:
         "Anonymised market map: target companies and projects across Belgium and Spain, with technical qualification extract.",
       evidenceSiteCaption:
         "On-site technical assessment: workshop review under lifting equipment and blueprint / CAD discussion with engineering teams.",
       context: [
-        "This project involved supporting the commercial development of an industrial crane and lifting-equipment business in European markets.",
+        "Before OPOPA, Max Marchesseau Laskar spent three months on European commercial development for a Chinese manufacturer of industrial lifting equipment.",
         "The work focused on identifying relevant industrial customers and projects, understanding their equipment requirements, and developing potential commercial opportunities.",
       ],
       challenge: [
@@ -631,7 +641,7 @@ export const en = {
         "On-site technical assessments with engineering teams",
       ],
       outcome:
-        "Market research and targeted outreach progressed into direct customer meetings and on-site technical assessments with engineering teams.",
+        "Across three European markets he worked 46 target accounts, opened 9 commercial conversations, and supported 2 negotiations that were still open at the end of the period. The work included on-site technical assessments with engineering teams.",
       relevance:
         "This experience shows how industrial market research can move beyond desk analysis into real customer conversations and technical meetings — the kind of commercial execution European buyers expect.",
     },
@@ -642,7 +652,7 @@ export const en = {
       geography: "France & United Kingdom",
       client: "Multiple SMEs, anonymised",
       framing:
-        "This case draws on professional experience through BoostAI Consulting, a separate digital consulting business founded by an OPOPA co-founder. It is not an OPOPA industrial sales project.",
+        "Separate digital work by Raphael Levy, through BoostAI: web applications, automation and AI integrations.",
       context: [
         "SMEs needed external expertise to structure and deliver digital projects tailored to their business requirements.",
         "Their needs varied across internal tools, web platforms and workflow automation.",
@@ -684,12 +694,12 @@ export const en = {
     meta: {
       title: "Contact OPOPA Partners",
       description:
-        "Discuss with OPOPA: market access, local support and European sales representation for Chinese industrial and green-tech companies.",
+        "Start a China learning expedition, a delegation, a technology screen, or European commercial development.",
     },
     eyebrow: "Contact",
-    title: "Discuss with us.",
+    title: "Discuss the project.",
     description:
-      "Tell us what you manufacture and which European markets you are considering. We will respond with the next commercial step.",
+      "A delegation to China, a Chinese delegation to Europe, a technology screen, or European commercial development. Tell us the decision you need to make.",
     direct: "Direct",
     linkedIn: "LinkedIn",
   },
@@ -699,6 +709,16 @@ export const en = {
     company: "Company",
     workEmail: "Work email",
     country: "Country",
+    projectType: "Project",
+    selectProject: "Select a project",
+    projectOptions: [
+      "Delegation to China",
+      "Delegation to Europe",
+      "Technology scouting",
+      "Industrial or commercial partnership",
+      "European market development",
+      "Other",
+    ],
     industry: "Industry",
     selectIndustry: "Select industry",
     phoneWeChat: "Phone / WeChat",
@@ -711,13 +731,15 @@ export const en = {
     sending: "Sending…",
     successEyebrow: "Received",
     successTitle: "Thank you. Your message has been received.",
-    successBody: "We’ll get back to you shortly.",
+    successBody: "We will reply with the next step.",
     industryOptions: [
-      "Industrial Equipment and Tools",
-      "Electrical Components",
-      "Advanced Manufacturing",
-      "BESS and Greentech",
-      "Mobility & Infrastructure",
+      "Robotics and industrial automation",
+      "Advanced manufacturing",
+      "Artificial intelligence and intelligent hardware",
+      "Energy storage and clean technology",
+      "Electric mobility and infrastructure",
+      "Retail technology",
+      "Industrial equipment",
       "Other",
     ],
     errors: {
@@ -960,7 +982,7 @@ export const en = {
 
   footer: {
     description:
-      "OPOPA Partners designs learning expeditions, innovation tours and business delegations in China for European companies.",
+      "OPOPA Partners connects European and Chinese businesses through learning expeditions, technology partnerships and international business development.",
     tagline: "Markets in Sync",
   },
 

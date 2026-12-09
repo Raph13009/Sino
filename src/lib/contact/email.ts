@@ -40,6 +40,7 @@ function notificationContent(payload: ContactPayload, locale: Locale) {
     ["Company", payload.company],
     ["Work email", payload.email],
     ["Country", payload.country],
+    ["Project", payload.projectType],
     ["Industry", payload.industry],
     ["Phone / WeChat", phone],
     ["Project / expansion need", payload.message],
@@ -79,7 +80,7 @@ const expeditionConfirmation: Record<
     lines: (n) => [
       `Hi ${n},`,
       "Thank you for your interest in a learning expedition to China with OPOPA Partners.",
-      "We have received your request and will come back to you shortly with a first discussion about your objectives.",
+      "We have received your request and will reply with the next step on your objectives.",
     ],
     sign: "Best,",
   },
@@ -88,7 +89,7 @@ const expeditionConfirmation: Record<
     lines: (n) => [
       `Bonjour ${n},`,
       "Merci de votre intérêt pour une learning expedition en Chine avec OPOPA Partners.",
-      "Nous avons bien reçu votre demande et revenons vers vous rapidement pour échanger sur vos objectifs.",
+      "Nous avons bien reçu votre demande et vous répondons avec la prochaine étape sur vos objectifs.",
     ],
     sign: "Bien cordialement,",
   },
@@ -97,7 +98,7 @@ const expeditionConfirmation: Record<
     lines: (n) => [
       `您好 ${n}，`,
       "感谢您关注与 OPOPA Partners 合作的中国学习考察项目。",
-      "我们已收到您的需求，并将尽快就您的目标与您联系。",
+      "我们已收到您的需求，并将就您的目标回复下一步。",
     ],
     sign: "此致，",
   },
@@ -130,9 +131,9 @@ function confirmationContent(
         "",
         "感谢您联系 OPOPA。",
         "",
-        "我们已收到您关于欧洲拓展的咨询，并将审阅您提供的信息。",
+        "我们已收到您的咨询，并将审阅您提供的信息。",
         "",
-        "我们会尽快与您联系。",
+        "我们会回复并给出下一步。",
         "",
         "此致，",
         "OPOPA",
@@ -140,9 +141,34 @@ function confirmationContent(
       html: `
         <p>您好 ${escapeHtml(name)}，</p>
         <p>感谢您联系 OPOPA。</p>
-        <p>我们已收到您关于欧洲拓展的咨询，并将审阅您提供的信息。</p>
-        <p>我们会尽快与您联系。</p>
+        <p>我们已收到您的咨询，并将审阅您提供的信息。</p>
+        <p>我们会回复并给出下一步。</p>
         <p>此致，<br />OPOPA</p>
+      `,
+    };
+  }
+
+  if (locale === "fr") {
+    return {
+      subject: "Merci d'avoir contacté OPOPA",
+      text: [
+        `Bonjour ${name},`,
+        "",
+        "Merci d'avoir contacté OPOPA.",
+        "",
+        "Nous avons bien reçu votre demande et allons lire les informations que vous avez partagées.",
+        "",
+        "Nous répondons avec la prochaine étape.",
+        "",
+        "Bien cordialement,",
+        "OPOPA",
+      ].join("\n"),
+      html: `
+        <p>Bonjour ${escapeHtml(name)},</p>
+        <p>Merci d'avoir contacté OPOPA.</p>
+        <p>Nous avons bien reçu votre demande et allons lire les informations que vous avez partagées.</p>
+        <p>Nous répondons avec la prochaine étape.</p>
+        <p>Bien cordialement,<br />OPOPA</p>
       `,
     };
   }
@@ -154,9 +180,9 @@ function confirmationContent(
       "",
       "Thank you for contacting OPOPA.",
       "",
-      "We’ve received your enquiry regarding your European expansion and will review the information you shared.",
+      "We have received your enquiry and will review the information you shared.",
       "",
-      "We’ll get back to you shortly.",
+      "We will reply with the next step.",
       "",
       "Best,",
       "OPOPA",
@@ -164,8 +190,8 @@ function confirmationContent(
     html: `
       <p>Hi ${escapeHtml(name)},</p>
       <p>Thank you for contacting OPOPA.</p>
-      <p>We’ve received your enquiry regarding your European expansion and will review the information you shared.</p>
-      <p>We’ll get back to you shortly.</p>
+      <p>We have received your enquiry and will review the information you shared.</p>
+      <p>We will reply with the next step.</p>
       <p>Best,<br />OPOPA</p>
     `,
   };

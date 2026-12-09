@@ -9,11 +9,18 @@ const allowedIndustries = new Set([
   ...zh.form.industryOptions,
 ]);
 
+const allowedProjects = new Set([
+  ...en.form.projectOptions,
+  ...fr.form.projectOptions,
+  ...zh.form.projectOptions,
+]);
+
 export const contactFieldNames = [
   "name",
   "company",
   "email",
   "country",
+  "projectType",
   "industry",
   "phone",
   "message",
@@ -46,6 +53,10 @@ export function createContactSchema(dict: Dictionary) {
       .trim()
       .min(2, dict.form.errors.required)
       .max(80, dict.form.errors.required),
+    projectType: z
+      .string()
+      .trim()
+      .refine((value) => allowedProjects.has(value), dict.form.errors.required),
     industry: z
       .string()
       .trim()
@@ -80,6 +91,7 @@ export function readContactValues(formData: FormData): ContactFormValues {
     company: String(formData.get("company") ?? ""),
     email: String(formData.get("email") ?? ""),
     country: String(formData.get("country") ?? ""),
+    projectType: String(formData.get("projectType") ?? ""),
     industry: String(formData.get("industry") ?? ""),
     phone: String(formData.get("phone") ?? ""),
     message: String(formData.get("message") ?? ""),

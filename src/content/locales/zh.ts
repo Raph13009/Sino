@@ -5,7 +5,7 @@ export const zh = {
     name: "OPOPA",
     tagline: "市场同频",
     description:
-      "量身定制的学习考察与商务代表团，连接欧洲企业与中国领先的创新生态。",
+      "OPOPA Partners 通过学习考察、技术合作与国际业务拓展，连接欧洲与中国企业。",
   },
 
   common: {
@@ -289,13 +289,14 @@ export const zh = {
 
   servicesPage: {
     meta: {
-      title: "欧洲商务拓展与本地支持 | OPOPA",
+      title: "欧洲商务拓展 | OPOPA Partners",
       description:
-        "您的欧洲运营合作伙伴：为中国工业与绿色技术企业提供欧洲商务拓展与本地支持。",
+        "欧洲市场评估、销售代表、经销商搜寻与专家协调，包括中国考察之后的商务跟进。",
     },
-    eyebrow: "我们能做什么",
-    title: "我们能做什么",
-    description: "两大方向：欧洲商务拓展，以及欧洲本地支持。",
+    eyebrow: "欧洲",
+    title: "欧洲商务拓展",
+    description:
+      "当一次代表团或技术筛选需要下一步商务动作时，工作包括市场评估、客户与经销商识别、本地代表和专家协调。",
     primaryCta: "了解我们能做什么",
     secondaryCta: "与我们洽谈",
     pillarsIntro: "我们的两大方向",
@@ -409,44 +410,44 @@ export const zh = {
 
   about: {
     meta: {
-      title: "关于 OPOPA | 您的欧洲运营合作伙伴",
+      title: "关于 OPOPA Partners | 中国与欧洲",
       description:
-        "OPOPA 是谁：您的欧洲运营合作伙伴——为中国工业与绿色科技企业提供商务拓展与本地支持。",
+        "OPOPA Partners 通过学习考察、技术合作与国际业务拓展，连接欧洲与中国企业。创始人在法国与中国之间工作。",
     },
     eyebrow: "关于我们",
-    title: "立足中国与欧洲之间。",
-    lead: "您的欧洲运营合作伙伴：触达欧洲项目与客户，并获得本地支持与本地专家。",
-    caption: "中国 → 欧洲 / 工业拓展",
+    title: "立足法国与中国之间。",
+    lead: "OPOPA Partners 通过学习考察、技术合作与国际业务拓展，连接欧洲与中国企业。",
+    caption: "法国与中国",
     why: {
       number: "02",
       eyebrow: "我们为何存在",
-      title: "欧洲需要本地存在，而不是只有报告。",
+      title: "一支在法国与中国之间的团队。",
       paragraphs: [
-        "中国工业企业进入欧洲时，常会发现买家决策方式不同、销售周期更长，本地专家至关重要，商业存在也必须在当地站得住脚。",
-        "OPOPA 填补这一空缺：目标由您设定，我们在欧洲寻找并接触，由本地专家与我们的网络支撑——下一步由您决定。",
-        "OPOPA Partners 参与 ESSEC Ventures 孵化器。",
+        "学习考察与商务代表团是首要工作：行业研究、企业拜访、技术搜寻与对接，以及中国企业赴法国和欧洲的代表团。一次代表团之后，可以另行约定欧洲商务任务。",
+        "在中国，我们与开放式创新平台 XNode 合作，其办公室在上海、深圳和新加坡，共同推进考察设计、企业识别与对接。我们与投资孵化机构 TaishanXD 合作，推进机器人、工业自动化，以及对选定中国技术的欧洲判断。",
+        "创始人的学术网络包括 ESSEC、CentraleSupélec、ESCP、KEDGE 和 Paris-Saclay，并熟悉 ESSEC Ventures、Station F 和 21st by CentraleSupélec 等孵化器。OPOPA Partners 参与 ESSEC Ventures 孵化器。法律与监管工作由外部专家协调。专业项目与机票、酒店、签证和保险分开安排。",
       ],
     },
     bridge: {
       number: "03",
       eyebrow: "我们的定位",
-      title: "您的欧洲运营合作伙伴。",
+      title: "工作是什么样的。",
       paragraphs: [
-        "OPOPA 是面向寻求认真进入欧洲市场的中国工业与绿色技术企业的运营合作伙伴。",
-        "工作介于咨询与运营之间：欧洲商务拓展、本地支持与本地专家——结果可见，决策始终在您。",
+        "欧洲团队前往中国，理解一个行业并会见与该任务相关的企业。中国科技企业则反向而来，在法国和欧洲会见客户、经销商和产业伙伴。",
+        "欧洲商务拓展包括市场评估、客户与经销商识别、本地代表，以及独立专家的协调。",
       ],
       points: [
         {
+          title: "学习考察与代表团",
+          body: "上海、深圳、北京、杭州的项目，以及中国企业赴法国和欧洲的代表团。",
+        },
+        {
+          title: "技术搜寻",
+          body: "与我们在中国合作的团队一起，完成企业识别、拜访，以及对欧洲应用的书面判断。",
+        },
+        {
           title: "欧洲商务拓展",
-          body: "目标由您设定。我们在欧洲寻找并接触，由本地专家与我们的网络支撑。",
-        },
-        {
-          title: "欧洲本地支持",
-          body: "获得本地支持与本地专家，覆盖售后、维保、备件、仓储与专业工作。",
-        },
-        {
-          title: "控制权在您",
-          body: "每一步结果您都看得见，下一步由您决定。商业关系始终归您。",
+          body: "评估、启动与跟进。当代表团需要下一步商务动作时，单独约定范围。",
         },
       ],
     },
@@ -455,10 +456,10 @@ export const zh = {
       eyebrow: "团队",
       title: "创始人。",
       description:
-        "OPOPA 由横跨中国, 欧洲走廊的联合创始人共同创建，一只脚在欧洲商业现实中，另一只脚在中国工业拓展的实际需求中。",
+        "Raphael Levy 在法国负责欧洲一侧。Max Marchesseau Laskar 负责中国一侧。",
       selectedWork: {
         label: "精选项目",
-        body: "查看团队成员在欧洲市场交付的市场拓展与咨询项目示例。",
+        body: "与 TaishanXD 的技术筛选，以及早前在欧洲的商务工作。",
         cta: "了解我们的工作",
       },
       video: {
@@ -477,8 +478,8 @@ export const zh = {
           role: "联合创始人",
           focus: "亚洲",
           bio: [
-            "立足 OPOPA 模式的亚洲一侧：理解中国工业企业的拓展目标，以及它们要有效进入欧洲市场需要什么。",
-            "专注于在中国, 欧洲走廊上，把市场雄心与商业执行之间的务实桥梁建立起来。",
+            "联合创始人，亚洲。曾在中国生活和工作，负责中国关系、产业机会与本地协调。",
+            "背景包括在苏州为一家中国制造商从事工业销售，以及在 ESCP 学习可持续发展与创业。",
           ],
           linkedIn: "https://www.linkedin.com/in/max-marchesseau-laskar/",
           linkedInLabel: "LinkedIn",
@@ -490,8 +491,8 @@ export const zh = {
           role: "联合创始人",
           focus: "欧洲",
           bio: [
-            "立足 OPOPA 模式的欧洲一侧：工业买家如何评估供应商、商业周期如何真正展开，以及中国企业要在当地被认真对待需要什么。",
-            "专注务实的市场进入与商业执行，把战略连接到销售能力、本地专业力量与持续跟进。",
+            "联合创始人，欧洲，常驻法国。负责欧洲业务拓展、客户开发、技术搜寻、会议与合作。",
+            "KEDGE、ESSEC 与 CentraleSupélec。BoostAI 是他单独的数字业务，涵盖网页应用、自动化与 AI 集成。",
           ],
           linkedIn: "https://www.linkedin.com/in/raphael-levy-london/",
           linkedInLabel: "LinkedIn",
@@ -534,15 +535,25 @@ export const zh = {
 
   ourWork: {
     meta: {
-      title: "我们的工作 | 工业市场研究与咨询经验",
+      title: "我们的工作 | 技术筛选与商务经验 | OPOPA",
       description:
-        "OPOPA 团队成员的精选项目：比利时与西班牙的工业市场拓展，以及法国与英国的商务咨询经验。",
+        "与 TaishanXD 进行的机器人与工业技术筛选，以及早前为中国起重设备制造商开展的欧洲商务工作。",
     },
     eyebrow: "我们的工作",
     title: "我们的工作",
-    headline: "精选项目。真实经验。",
+    headline: "研究与商务经验。",
     subtitle:
-      "团队成员在欧洲市场交付的市场拓展与咨询项目示例。",
+      "与 TaishanXD 正在进行的技术筛选、早前在欧洲的工业商务工作，以及单独的数字交付。",
+    research: {
+      eyebrow: "当前研究",
+      title: "中国机器人与工业技术",
+      body: "我们与 TaishanXD 筛选了 12 家中国科技企业，并对其中 6 家做了更深入的欧洲评估，于 2026 年 12 月 9 日的工作会议中呈现。技术包括水下船体检测与清洁机器人、灵巧手、外墙清洁机器人、自动充电、工业夹爪和智能清洁系统。该筛选中的企业包括 SEAHI Robotics、Linkerbot、Wisson Robotics 和 Jodell Robotics。工作覆盖欧洲市场潜力、竞争、产品就绪度、监管问题、客户细分与渠道。这些企业用于说明研究，并非代表委托。",
+      points: [
+        "筛选 12 家，深入调研 6 家",
+        "欧洲应用、竞争、客户与渠道",
+        "作为行业代表团和后续商务任务的基础",
+      ],
+    },
     relatedExperience: {
       label: "相关经验",
       body: "工业市场拓展：从客户识别到欧洲市场的现场技术评估。",
@@ -550,8 +561,8 @@ export const zh = {
     },
     cta: {
       eyebrow: "下一步",
-      title: "讨论您的欧洲市场计划",
-      description: "请告诉我们您的产品、目标市场与商业优先级。",
+      title: "讨论一次代表团或欧洲任务",
+      description: "请告诉我们您需要做的决定。我们会回复并给出下一步。",
       label: "与我们洽谈",
     },
     labels: {
@@ -568,16 +579,16 @@ export const zh = {
     },
     industrial: {
       id: "industrial-market-development",
-      title: "比利时与西班牙的工业市场拓展",
-      category: "工业设备 / 市场研究与商务拓展",
-      geography: "比利时与西班牙",
-      client: "匿名工业起重设备企业",
+      title: "为中国起重设备制造商开展的欧洲商务拓展",
+      category: "工业设备 / 商务拓展",
+      geography: "三个欧洲市场，包括比利时和西班牙",
+      client: "中国工业起重设备制造商",
       evidenceMapCaption:
         "匿名市场地图：比利时与西班牙的目标企业与项目，含技术资格摘要。",
       evidenceSiteCaption:
         "现场技术评估：在起重设备下参观车间，并与工程团队审阅蓝图 / CAD。",
       context: [
-        "该项目旨在支持一家工业起重机与起重设备企业在欧洲市场的商业拓展。",
+        "在 OPOPA 之前，Max Marchesseau Laskar 用三个月为中国工业起重设备制造商做欧洲商务拓展。",
         "工作重点是识别相关工业客户与项目，理解其设备需求，并推进潜在商业机会。",
       ],
       challenge: [
@@ -620,7 +631,7 @@ export const zh = {
         "与工程团队共同进行的现场技术评估",
       ],
       outcome:
-        "市场研究与定向触达推进到直接客户会面，以及与工程团队共同开展的现场技术评估。",
+        "在三个欧洲市场中，他跟进了 46 个目标客户，打开了 9 次商务对话，并支持了 2 项在期末仍在进行的谈判。工作包括与工程团队的现场技术评估。",
       relevance:
         "这一经验表明，工业市场研究可以超越案头分析，进入真实的客户对话与技术会议——这也是欧洲买家所期待的商业执行方式。",
     },
@@ -631,7 +642,7 @@ export const zh = {
       geography: "法国与英国",
       client: "多家中小企业（匿名）",
       framing:
-        "本案例基于 BoostAI Consulting 的专业经验——这是由 OPOPA 联合创始人创办的独立数字化咨询业务。它不是 OPOPA 的工业销售项目。",
+        "Raphael Levy 通过 BoostAI 开展的单独数字工作：网页应用、自动化与 AI 集成。",
       context: [
         "中小企业需要外部专业能力，以结构化并交付贴合其业务需求的数字化项目。",
         "需求覆盖内部工具、网络平台与流程自动化等不同类型。",
@@ -672,12 +683,12 @@ export const zh = {
     meta: {
       title: "联系 OPOPA Partners",
       description:
-        "与 OPOPA 洽谈：市场准入、本地支持与欧洲销售代表，服务中国工业与绿色技术企业。",
+        "开始一次中国学习考察、代表团、技术筛选，或欧洲商务拓展。",
     },
     eyebrow: "联系我们",
-    title: "与我们洽谈。",
-    description:
-      "请介绍您生产什么、正在考虑哪些欧洲市场。我们将回复并给出下一步商业动作。",
+    title: "讨论这个项目。",
+      description:
+        "赴中国的代表团、赴欧洲的中国代表团、技术筛选，或欧洲商务拓展。请告诉我们您需要做的决定。",
     direct: "直接联系",
     linkedIn: "LinkedIn",
   },
@@ -687,6 +698,16 @@ export const zh = {
     company: "公司",
     workEmail: "工作邮箱",
     country: "国家/地区",
+    projectType: "项目",
+    selectProject: "选择项目类型",
+    projectOptions: [
+      "赴中国代表团",
+      "赴欧洲代表团",
+      "技术搜寻",
+      "产业或商务合作",
+      "欧洲市场拓展",
+      "其他",
+    ],
     industry: "行业",
     selectIndustry: "选择行业",
     phoneWeChat: "电话 / 微信",
@@ -699,13 +720,15 @@ export const zh = {
     sending: "发送中…",
     successEyebrow: "已收到",
     successTitle: "感谢您。我们已收到您的信息。",
-    successBody: "我们会尽快与您联系。",
+    successBody: "我们会回复并给出下一步。",
     industryOptions: [
-      "工业设备与工具",
-      "电气元器件",
+      "机器人与工业自动化",
       "先进制造",
-      "BESS 与绿色科技",
-      "出行与基础设施",
+      "人工智能与智能硬件",
+      "储能与清洁技术",
+      "电动出行与基础设施",
+      "零售科技",
+      "工业设备",
       "其他",
     ],
     errors: {
@@ -942,7 +965,7 @@ export const zh = {
 
   footer: {
     description:
-      "OPOPA Partners 为欧洲企业设计在中国的学习考察、创新之旅与商务代表团。",
+      "OPOPA Partners 通过学习考察、技术合作与国际业务拓展，连接欧洲与中国企业。",
     tagline: "市场同频",
   },
 

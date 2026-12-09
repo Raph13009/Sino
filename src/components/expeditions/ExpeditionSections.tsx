@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { getChinaNetworkCopy } from "@/content/china-network";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { Reveal } from "@/components/ui/Reveal";
@@ -309,6 +310,65 @@ export function ExpeditionFaq({ locale }: P) {
           <div className="lg:col-span-8">
             <FaqAccordion items={c.items.map((i) => ({ question: i.q, answer: i.a }))} />
           </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+export function ExpeditionPartners({ locale }: P) {
+  const c = getChinaNetworkCopy(locale).partners;
+  return (
+    <Section tone="white" className="py-24 md:py-32">
+      <Container>
+        <SectionHeading eyebrow={c.eyebrow} title={c.title} />
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-charcoal">{c.body}</p>
+        <div className="mt-14 grid gap-10 md:grid-cols-2">
+          {c.items.map((item) => (
+            <Reveal key={item.name}>
+              <article className="border-t border-ink pt-6">
+                <p className="eyebrow-accent">{item.places}</p>
+                <h3 className="mt-3 text-2xl tracking-[-0.02em]">{item.name}</h3>
+                <p className="mt-4 leading-relaxed text-charcoal">{item.body}</p>
+                <a
+                  href={item.href}
+                  className="mt-5 inline-block text-[0.9375rem] text-accent hover:underline"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {item.hrefLabel}
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <div className="mt-10">
+          <Button href={localePath(locale, "/our-work")} variant="tertiary">
+            {c.workLink}
+          </Button>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+export function ExpeditionExamples({ locale }: P) {
+  const c = getChinaNetworkCopy(locale).examples;
+  return (
+    <Section className="py-24 md:py-32">
+      <Container>
+        <SectionHeading eyebrow={c.eyebrow} title={c.title} />
+        <p className="mt-6 max-w-2xl leading-relaxed text-charcoal">{c.note}</p>
+        <div className="mt-14 grid gap-10 md:grid-cols-2">
+          {c.items.map((item) => (
+            <Reveal key={item.title}>
+              <article className="border-t border-border pt-6">
+                <h3 className="text-xl tracking-[-0.02em]">{item.title}</h3>
+                <p className="eyebrow mt-3 text-accent">{item.meta}</p>
+                <p className="mt-4 leading-relaxed text-charcoal">{item.body}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </Section>

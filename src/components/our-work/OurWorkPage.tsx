@@ -8,6 +8,7 @@ import {
   Section,
 } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getExpeditionCopy } from "@/content/expeditions";
 import { media } from "@/content/media";
 import type { Dictionary } from "@/content/locales/types";
 import { localizeMediaAsset } from "@/content/localized";
@@ -22,6 +23,7 @@ export function OurWorkPage({
   dict: Dictionary;
 }) {
   const copy = dict.ourWork;
+  const research = copy.research;
   const industrial = copy.industrial;
   const digital = copy.digital;
   const marketMap = localizeMediaAsset(
@@ -68,6 +70,29 @@ export function OurWorkPage({
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-charcoal">
               {copy.subtitle}
             </p>
+          </Reveal>
+        </Container>
+      </Section>
+
+      <Section tone="sand" className="border-b border-border py-16 md:py-24">
+        <Container>
+          <Reveal className="max-w-3xl">
+            <Eyebrow accent>{research.eyebrow}</Eyebrow>
+            <h2 className="display-section mt-4">{research.title}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-charcoal">{research.body}</p>
+            <ul className="mt-8 divide-y divide-border border-y border-border">
+              {research.points.map((point) => (
+                <li key={point} className="py-4 text-[1.0625rem]">
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={localePath(locale, "/learning-expeditions")}
+              className="mt-8 inline-block text-[0.9375rem] text-accent hover:underline"
+            >
+              {getExpeditionCopy(locale).nav}
+            </a>
           </Reveal>
         </Container>
       </Section>

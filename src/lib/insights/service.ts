@@ -242,6 +242,17 @@ export async function getAllPublishedInsights(): Promise<InsightSummary[]> {
   }
 }
 
+/** True only when a published CMS record exists in that locale. French has none until articles are translated. */
+export async function hasNativeInsight(locale: Locale, slug: string) {
+  try {
+    const records = await getValidatedPublishedRecords();
+    return records.some((item) => item.language === locale && item.slug === slug);
+  } catch (error) {
+    cmsError(`Failed to check insight locale for "${slug}".`, error);
+    return false;
+  }
+}
+
 export async function getInsightBySlug(
   locale: Locale,
   slug: string,

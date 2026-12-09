@@ -105,6 +105,37 @@ export function ContactForm() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
+          <label htmlFor="projectType" className="eyebrow block">
+            {dict.form.projectType}
+          </label>
+          <select
+            id="projectType"
+            name="projectType"
+            required
+            aria-required="true"
+            defaultValue={state.values?.projectType ?? ""}
+            className={fieldClass(Boolean(state.errors?.projectType))}
+            aria-invalid={Boolean(state.errors?.projectType)}
+            aria-describedby={
+              state.errors?.projectType ? "project-type-error" : undefined
+            }
+          >
+            <option value="" disabled>
+              {dict.form.selectProject}
+            </option>
+            {dict.form.projectOptions.map((project) => (
+              <option key={project} value={project}>
+                {project}
+              </option>
+            ))}
+          </select>
+          {state.errors?.projectType ? (
+            <p id="project-type-error" className="mt-2 text-sm text-accent" role="alert">
+              {state.errors.projectType}
+            </p>
+          ) : null}
+        </div>
+        <div>
           <label htmlFor="industry" className="eyebrow block">
             {dict.form.industry}
           </label>
