@@ -432,7 +432,7 @@ export const en = {
       title: "A team between France and China.",
       paragraphs: [
         "Learning expeditions and business delegations are the primary work: sector research, company visits, technology scouting and matchmaking in China, and Chinese delegations to France and Europe. A delegation can lead to a later, separately scoped commercial assignment in Europe.",
-        "In China we are working with XNode, an open innovation platform in Shanghai, Shenzhen and Singapore, on expedition design, company identification and matchmaking. We are working with TaishanXD, an investment and incubation firm, on robotics, industrial automation and the European reading of selected Chinese technologies.",
+        "In China we are working with TaishanXD, an investment and incubation firm, on robotics, industrial automation and the European reading of selected Chinese technologies.",
         "The founders' academic networks include ESSEC, CentraleSupélec, ESCP, KEDGE and Paris-Saclay, and they know the incubators around them, including ESSEC Ventures, Station F and 21st by CentraleSupélec. OPOPA Partners is part of the ESSEC Ventures incubator. Legal and regulatory work is coordinated with external specialists. The professional programme is scoped separately from flights, hotels, visas and insurance.",
       ],
     },

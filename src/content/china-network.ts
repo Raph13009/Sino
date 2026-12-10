@@ -30,16 +30,9 @@ const en: ChinaNetworkCopy = {
   partners: {
     eyebrow: "In China",
     title: "Teams we are working with",
-    body: "Programmes are designed with organisations already active in the Chinese innovation ecosystem. The two relationships below shape the expeditions, company visits and technology screens we are building.",
+    body: "Programmes are designed with organisations already active in the Chinese innovation ecosystem. The relationship below shapes the technology screens and sector delegations we are building.",
     workLink: "See the current technology screen",
     items: [
-      {
-        name: "XNode",
-        href: "https://thexnode.com/our-services/corporate/",
-        hrefLabel: "XNode corporate programmes",
-        places: "Shanghai, Shenzhen, Singapore",
-        body: "XNode is an open innovation platform with offices in Shanghai (Pudong), Shenzhen and Singapore. Its corporate practice publishes learning expeditions, technology scouting and innovation programmes for international companies. With XNode we are developing tailored expeditions, company identification and matchmaking in Shanghai, including Zhangjiang and Pudong, plus bilingual coordination and debriefs.",
-      },
       {
         name: "TaishanXD",
         href: "https://www.taishanxd.cn/europe/",
@@ -82,16 +75,9 @@ const fr: ChinaNetworkCopy = {
   partners: {
     eyebrow: "En Chine",
     title: "Les équipes avec lesquelles nous travaillons",
-    body: "Les programmes se construisent avec des organisations déjà actives dans l'écosystème d'innovation chinois. Les deux relations ci-dessous structurent les expéditions, les visites et les analyses technologiques en cours.",
+    body: "Les programmes se construisent avec des organisations déjà actives dans l'écosystème d'innovation chinois. La relation ci-dessous structure les analyses technologiques et les délégations sectorielles en cours.",
     workLink: "Voir l'analyse technologique en cours",
     items: [
-      {
-        name: "XNode",
-        href: "https://thexnode.com/our-services/corporate/",
-        hrefLabel: "Programmes corporate XNode",
-        places: "Shanghai, Shenzhen, Singapour",
-        body: "XNode est une plateforme d'innovation ouverte, avec des bureaux à Shanghai (Pudong), Shenzhen et Singapour. Sa pratique corporate publie des learning expeditions, du technology scouting et des programmes d'innovation pour les entreprises internationales. Avec XNode, nous préparons des expéditions sur mesure, l'identification d'entreprises et des mises en relation à Shanghai, dont Zhangjiang et Pudong, avec coordination bilingue et débrief.",
-      },
       {
         name: "TaishanXD",
         href: "https://www.taishanxd.cn/europe/",
@@ -134,16 +120,9 @@ const zh: ChinaNetworkCopy = {
   partners: {
     eyebrow: "在中国",
     title: "我们正在合作的团队",
-    body: "项目与已经活跃在中国创新生态中的机构一起设计。下面两段合作关系，决定了我们正在推进的考察、企业拜访与技术筛选。",
+    body: "项目与已经活跃在中国创新生态中的机构一起设计。下面的合作关系，决定了我们正在推进的技术筛选与行业代表团。",
     workLink: "查看正在进行的技术筛选",
     items: [
-      {
-        name: "XNode",
-        href: "https://thexnode.com/our-services/corporate/",
-        hrefLabel: "XNode 企业项目",
-        places: "上海、深圳、新加坡",
-        body: "XNode 是开放式创新平台，在上海浦东、深圳和新加坡设有办公室。其企业业务公开提供学习考察、技术搜寻和创新项目。我们与 XNode 一起设计定制考察、企业识别与对接，覆盖上海张江和浦东，并提供双语协调与复盘。",
-      },
       {
         name: "TaishanXD",
         href: "https://www.taishanxd.cn/europe/",

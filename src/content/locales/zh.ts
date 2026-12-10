@@ -424,7 +424,7 @@ export const zh = {
       title: "一支在法国与中国之间的团队。",
       paragraphs: [
         "学习考察与商务代表团是首要工作：行业研究、企业拜访、技术搜寻与对接，以及中国企业赴法国和欧洲的代表团。一次代表团之后，可以另行约定欧洲商务任务。",
-        "在中国，我们与开放式创新平台 XNode 合作，其办公室在上海、深圳和新加坡，共同推进考察设计、企业识别与对接。我们与投资孵化机构 TaishanXD 合作，推进机器人、工业自动化，以及对选定中国技术的欧洲判断。",
+        "在中国，我们与投资孵化机构 TaishanXD 合作，推进机器人、工业自动化，以及对选定中国技术的欧洲判断。",
         "创始人的学术网络包括 ESSEC、CentraleSupélec、ESCP、KEDGE 和 Paris-Saclay，并熟悉 ESSEC Ventures、Station F 和 21st by CentraleSupélec 等孵化器。OPOPA Partners 参与 ESSEC Ventures 孵化器。法律与监管工作由外部专家协调。专业项目与机票、酒店、签证和保险分开安排。",
       ],
     },

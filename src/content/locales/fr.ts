@@ -208,7 +208,7 @@ export const fr: Dictionary = {
       title: "Une équipe entre la France et la Chine.",
       paragraphs: [
         "Les learning expeditions et les délégations d'affaires sont le travail principal : recherche sectorielle, visites d'entreprises, technology scouting et mises en relation en Chine, ainsi que des délégations chinoises vers la France et l'Europe. Une délégation peut déboucher plus tard sur un mandat commercial européen, cadré à part.",
-        "En Chine, nous travaillons avec XNode, plateforme d'innovation ouverte à Shanghai, Shenzhen et Singapour, sur la conception d'expéditions, l'identification d'entreprises et les mises en relation. Nous travaillons avec TaishanXD, cabinet d'investissement et d'incubation, sur la robotique, l'automatisation industrielle et la lecture européenne de technologies chinoises sélectionnées.",
+        "En Chine, nous travaillons avec TaishanXD, cabinet d'investissement et d'incubation, sur la robotique, l'automatisation industrielle et la lecture européenne de technologies chinoises sélectionnées.",
         "Les réseaux académiques des fondateurs comprennent l'ESSEC, CentraleSupélec, l'ESCP, KEDGE et Paris-Saclay. Ils connaissent les incubateurs autour d'eux, dont ESSEC Ventures, Station F et 21st by CentraleSupélec. OPOPA Partners fait partie de l'incubateur ESSEC Ventures. Le travail juridique et réglementaire est coordonné avec des spécialistes externes. Le programme professionnel est cadré à part des vols, hôtels, visas et assurance.",
       ],
     },
