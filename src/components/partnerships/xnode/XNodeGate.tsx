@@ -28,7 +28,7 @@ export function XNodeGate() {
   }
 
   if (!ready) {
-    return <div className="min-h-svh bg-ink" />;
+    return <div className="min-h-svh bg-ivory" />;
   }
 
   if (unlocked) {
@@ -36,10 +36,10 @@ export function XNodeGate() {
   }
 
   return (
-    <div className="flex min-h-svh items-center justify-center bg-ink px-5 text-ivory">
+    <div className="flex min-h-svh items-center justify-center bg-ivory px-5 text-ink">
       <form onSubmit={onSubmit} className="w-full max-w-xs">
-        <p className="font-display text-2xl tracking-[-0.03em]">OPOPA Partners</p>
-        <label className="mt-8 block text-sm text-white/60" htmlFor="xnode-password">
+        <p className="font-display text-2xl tracking-[-0.03em] text-ink">OPOPA Partners</p>
+        <label className="mt-8 block text-sm text-charcoal" htmlFor="xnode-password">
           Password
         </label>
         <input
@@ -52,7 +52,7 @@ export function XNodeGate() {
             setValue(event.target.value);
             setError(false);
           }}
-          className="mt-2 w-full border border-white/20 bg-transparent px-3 py-2.5 text-white outline-none focus:border-accent"
+          className="mt-2 w-full border border-border bg-white-warm px-3 py-2.5 text-ink outline-none transition-colors focus:border-accent"
           autoFocus
         />
         {error ? <p className="mt-2 text-sm text-accent">Wrong password.</p> : null}
