@@ -323,7 +323,7 @@ export function ExpeditionPartners({ locale }: P) {
       <Container>
         <SectionHeading eyebrow={c.eyebrow} title={c.title} />
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-charcoal">{c.body}</p>
-        <div className="mt-14 grid gap-10 md:grid-cols-2">
+        <div className="mt-14 grid gap-10 md:grid-cols-2 md:items-start">
           {c.items.map((item) => (
             <Reveal key={item.name}>
               <article className="border-t border-ink pt-6">
@@ -341,6 +341,25 @@ export function ExpeditionPartners({ locale }: P) {
               </article>
             </Reveal>
           ))}
+          <Reveal>
+            <div className="flex justify-start border-t border-transparent pt-6 md:justify-end md:pt-10">
+              <a
+                href="https://www.taishanxd.cn/europe/"
+                className="opacity-80 transition-opacity hover:opacity-100"
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label="TaishanXD"
+              >
+                <Image
+                  src="/images/china/taishanxd-logo.webp"
+                  alt="TaishanXD"
+                  width={196}
+                  height={51}
+                  className="h-auto w-[9.5rem] sm:w-[11rem]"
+                />
+              </a>
+            </div>
+          </Reveal>
         </div>
         <div className="mt-10">
           <Button href={localePath(locale, "/our-work")} variant="tertiary">

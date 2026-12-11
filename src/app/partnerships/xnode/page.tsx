@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { XNodePresentation } from "@/components/partnerships/xnode/XNodePresentation";
+import { XNodeGate } from "@/components/partnerships/xnode/XNodeGate";
 import { absoluteUrl } from "@/lib/site";
 
 const path = "/partnerships/xnode";
@@ -36,5 +36,5 @@ export const metadata: Metadata = {
 };
 
 export default function XNodePartnershipPage() {
-  return <XNodePresentation />;
+  return <XNodeGate />;
 }
