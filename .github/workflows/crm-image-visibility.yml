@@ -21,13 +21,28 @@ jobs:
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          code=$(curl -sS -o /tmp/pkg-visibility.json -w "%{http_code}" -X PATCH \
-            -H "Authorization: Bearer ${TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/user/packages/container/opopa-crm/visibility \
-            -d '{"visibility":"public"}')
-          echo "visibility_http_${code}"
-          if [ "$code" != "200" ] && [ "$code" != "204" ]; then
-            python3 -c 'import json; d=json.load(open("/tmp/pkg-visibility.json")); print(d.get("message","no message"))'
-            exit 1
-          fi
+          for path in \
+            /users/Raph13009/packages/container/opopa-crm \
+            /user/packages/container/opopa-crm
+          do
+            code=$(curl -sS -o /tmp/pkg.json -w "%{http_code}" \
+              -H "Authorization: Bearer ${TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com${path}")
+            echo "get ${path} ${code}"
+            if [ "$code" = "200" ]; then
+              vis=$(curl -sS -o /tmp/pkg-visibility.json -w "%{http_code}" -X PATCH \
+                -H "Authorization: Bearer ${TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com${path}/visibility" \
+                -d '{"visibility":"public"}')
+              echo "patch ${path} ${vis}"
+              if [ "$vis" = "200" ] || [ "$vis" = "204" ]; then
+                exit 0
+              fi
+              python3 -c 'import json; d=json.load(open("/tmp/pkg-visibility.json")); print(d.get("message","no message"))'
+              exit 1
+            fi
+          done
+          echo "package not visible to the workflow token"
+          exit 1
