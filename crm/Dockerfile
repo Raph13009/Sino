@@ -47,6 +47,7 @@ COPY --from=builder /app/public ./public
 # PostgreSQL client, so they need no packages.
 COPY --from=builder --chown=nextjs:nodejs /app/db ./db
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/db/setup.ts ./scripts/db/setup.ts
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/db/ensure-crm-list-schema.ts ./scripts/db/ensure-crm-list-schema.ts
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/create-scheduled-job-runs.ts ./scripts/create-scheduled-job-runs.ts
 # A public demo's self-rebuild: the entrypoint runs demo-sync.ts when
 # DEMO_MODE=true; it runs the bundled seed only when the fingerprint changed.

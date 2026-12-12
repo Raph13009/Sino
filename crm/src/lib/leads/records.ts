@@ -394,7 +394,7 @@ export async function listPeoplePage(input: PersonListInput = {}) {
   const term = input.q?.trim() ? `%${input.q.trim()}%` : null;
   const conditions = [
     inOrg(people),
-    term ? or(ilike(people.email, term), ilike(people.linkedinUrl, term), ilike(people.fullName, term), ilike(people.title, term), ilike(companies.name, term), ilike(companies.domain, term), sql`${people.raw}::text ilike ${term}`, sql`${people.custom}::text ilike ${term}`) : undefined,
+    term ? or(ilike(people.email, term), ilike(people.linkedinUrl, term), ilike(people.fullName, term), ilike(people.firstName, term), ilike(people.lastName, term), ilike(people.title, term), ilike(companies.name, term), ilike(companies.domain, term), sql`${people.raw}::text ilike ${term}`, sql`${people.custom}::text ilike ${term}`) : undefined,
     input.hasEmail === true ? sql`${people.email} is not null` : undefined,
     input.hasLinkedin === true ? sql`${people.linkedinUrl} is not null` : undefined,
     input.hasPhone === true ? sql`${people.phone} is not null` : undefined,

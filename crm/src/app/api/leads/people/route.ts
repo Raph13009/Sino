@@ -63,6 +63,9 @@ async function createPerson(req: NextRequest) {
       companyName: typeof body.companyName === "string" ? body.companyName : null,
       companyDomain: typeof body.companyDomain === "string" ? body.companyDomain : null,
       notes: typeof body.notes === "string" ? body.notes : null,
+      phone: typeof body.phone === "string" ? body.phone : null,
+      status: typeof body.status === "string" ? body.status : null,
+      source: typeof body.source === "string" ? body.source : null,
     });
     return NextResponse.json(result, { status: result.created ? 201 : 200 });
   } catch (error) {

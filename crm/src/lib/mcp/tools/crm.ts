@@ -88,7 +88,7 @@ function callerOf(ctx: ServerContext): McpCaller {
  * Runs a tool body in the caller's organization and turns every failure into
  * an `isError` result the model can read and act on — never a protocol error.
  */
-async function run(ctx: ServerContext, scope: ApiScope, body: (caller: McpCaller) => Promise<Record<string, unknown>>) {
+export async function run(ctx: ServerContext, scope: ApiScope, body: (caller: McpCaller) => Promise<Record<string, unknown>>) {
   const caller = callerOf(ctx);
   // Tools outside the caller's scopes are not even listed (registerCrmTools);
   // this is the backstop for a client calling one by name anyway.
@@ -104,8 +104,28 @@ async function run(ctx: ServerContext, scope: ApiScope, body: (caller: McpCaller
   }
 }
 
+function postgresCode(error: unknown): string | undefined {
+  const current = error as { code?: string; cause?: unknown } | null;
+  if (!current || typeof current !== "object") return undefined;
+  if (typeof current.code === "string" && /^[0-9A-Z]{5}$/.test(current.code)) return current.code;
+  return postgresCode(current.cause);
+}
+
 async function describeError(error: unknown): Promise<string> {
   if (error instanceof CrmToolError || error instanceof CallApiError) return error.message;
+  if (postgresCode(error) === "42P01") {
+    const parts: string[] = [];
+    let current: unknown = error;
+    for (let depth = 0; depth < 5 && current; depth += 1) {
+      if (current instanceof Error) parts.push(current.message);
+      current = (current as { cause?: unknown }).cause;
+    }
+    const relation = parts.join("\n").match(/relation "([^"]+)" does not exist/)?.[1];
+    console.error("[mcp] tool failed", error);
+    return relation
+      ? `The database is missing the table ${relation}, so this action cannot run. It needs that table created before the list can be read.`
+      : "The database is missing a table this action needs, so it cannot run.";
+  }
   if (error instanceof z.ZodError) return error.issues.map((issue) => issue.message).join("; ");
   const response = crmOperationErrorResponse(error);
   const payload = (await response.json().catch(() => ({}))) as { error?: string; code?: string };
@@ -327,7 +347,7 @@ function registerAllCrmTools(server: McpServer) {
     {
       title: "List or find leads",
       description: [
-        "List AgentSDR CRM records (one per lead who replied), newest activity first, or find one by name, email or company with `search`.",
+        "List AgentSDR CRM records (one per lead who replied or was called), newest activity first, or find one of those by name, email or company with `search`. Prospects who have not replied are not here: use crm_search_leads, and crm_create_lead to add one.",
         "`view`: `action_required` (default) is the queue of leads waiting on the team; `open` is every open lead, including those waiting on the lead's reply or a scheduled follow-up and those whose follow-ups have all gone out (`pipelineStage`); `closed` is closed records. For \"show me the interested leads\" or to find a person, use `open`; if `search` finds nothing there, try `closed`.",
         "Narrow with `pipeline` (a pipeline id from crm_list_stages; default every pipeline), `owner` (`me`, `unassigned` or a user id), `stage` (customer, interested, not_interested, other), `subcategoryId` (a sub-stage such as \"Demo booked\", ids from crm_list_stages), `channel` and, in the queue, `group`.",
         "Each item says what is needed or what it is waiting on (`action`), who the lead is, their latest reply, the AI's draft if there is one (id + revision, needed to edit or send it) and the record's contextVersion. Use crm_get_record for the whole conversation.",

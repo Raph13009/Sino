@@ -25,6 +25,7 @@ extensions/*/release
 # scheduler's migration, so Docker installs can run it in the container.
 scripts
 !scripts/db/setup.ts
+!scripts/db/ensure-crm-list-schema.ts
 !scripts/create-scheduled-job-runs.ts
 # The demo seed, bundled into the image for a public demo's self-rebuild.
 !scripts/db/seed-demo.ts

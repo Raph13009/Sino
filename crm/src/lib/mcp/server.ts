@@ -4,6 +4,7 @@ import { createMcpHandler, McpServer, type McpRequestContext } from "@modelconte
 import type { McpCaller } from "./caller";
 import { appBaseUrl } from "./oauth";
 import { registerCrmTools } from "./tools/crm";
+import { registerLeadTools } from "./tools/leads";
 
 /**
  * AgentSDR's MCP server: AI assistants (Claude, Claude Desktop, Claude Code,
@@ -21,8 +22,10 @@ export const MCP_SERVER_VERSION = "1.0.0";
 /** What every connected assistant is told up front: how the CRM works and how to act in it safely. */
 export const MCP_INSTRUCTIONS = `AgentSDR is a sales outreach platform. These tools work its CRM, where every lead who replied to outreach (email, LinkedIn, WhatsApp) has a record. The "Action required" queue is what the team has to do next.
 
+Prospects (people you have not written to yet) are separate from CRM records. Use crm_search_leads, crm_create_lead, crm_update_lead and crm_delete_lead for them. Creating a prospect does not start a campaign and does not send anything. crm_list_records only lists people who already have a CRM record.
+
 Typical flow:
-1. crm_list_records — the Action required queue by default (counts per group, newest first). To find leads in a stage ("the interested ones") or a person anywhere, use view \`open\` with \`stage\` / \`search\`; closed records are view \`closed\`.
+1. crm_list_records — the Action required queue by default (counts per group, newest first). To find leads in a stage ("the interested ones") or a person who already replied, use view \`open\` with \`stage\` / \`search\`; closed records are view \`closed\`. To find or add a prospect who has not replied, use crm_search_leads and crm_create_lead.
 2. crm_get_record — read the whole conversation, the lead's details and the AI's draft before deciding anything.
 3. Before writing or rewriting any message, call crm_get_writing_guide with the recordId: the team's rules, instructions, who it goes out as and the Knowledge to ground it in. crm_get_knowledge reads any other Knowledge document.
 4. Act: review the AI's draft (crm_update_draft / crm_regenerate_draft) and send it (crm_send_draft), or write one (crm_write_draft); confirm or correct the AI's reading of a reply (crm_review_classification); move the stage when something happened (crm_move_stage); snooze, close, or mark Do Not Contact.
@@ -54,7 +57,9 @@ function buildServer(context: McpRequestContext): McpServer {
     },
     { instructions: MCP_INSTRUCTIONS },
   );
-  registerCrmTools(server, caller?.scopes ?? []);
+  const scopes = caller?.scopes ?? [];
+  registerCrmTools(server, scopes);
+  registerLeadTools(server, scopes);
   return server;
 }
 

@@ -34,6 +34,7 @@ describe("AgentSDR MCP server", () => {
     const { result } = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "0" } });
     expect((result!.serverInfo as { name: string }).name).toBe("agentsdr");
     expect(result!.instructions).toContain("crm_list_records");
+    expect(result!.instructions).toContain("crm_create_lead");
     expect(result!.instructions).toContain("crm_get_writing_guide");
     expect(result!.instructions).toContain("cannot be undone");
   });
@@ -46,6 +47,8 @@ describe("AgentSDR MCP server", () => {
       "crm_add_task",
       "crm_close_record",
       "crm_complete_task",
+      "crm_create_lead",
+      "crm_delete_lead",
       "crm_discard_draft",
       "crm_get_call",
       "crm_get_knowledge",
@@ -58,11 +61,13 @@ describe("AgentSDR MCP server", () => {
       "crm_regenerate_draft",
       "crm_review_classification",
       "crm_schedule_follow_up",
+      "crm_search_leads",
       "crm_send_draft",
       "crm_set_do_not_contact",
       "crm_snooze",
       "crm_update_draft",
       "crm_update_fields",
+      "crm_update_lead",
       "crm_write_draft",
     ]);
     for (const tool of tools) {
@@ -80,6 +85,7 @@ describe("AgentSDR MCP server", () => {
       "crm_list_records",
       "crm_list_stages",
       "crm_list_tasks",
+      "crm_search_leads",
     ]);
     // Sending reaches outside AgentSDR and cannot be taken back.
     expect(byName.get("crm_send_draft")!.annotations).toMatchObject({ destructiveHint: true, openWorldHint: true });
@@ -96,6 +102,7 @@ describe("AgentSDR MCP server", () => {
       "crm_list_records",
       "crm_list_stages",
       "crm_list_tasks",
+      "crm_search_leads",
     ]);
     const send = await rpc(
       "tools/call",
@@ -113,6 +120,16 @@ describe("AgentSDR MCP server", () => {
   test("a call that reaches a tool without a caller is refused", async () => {
     const { result, error } = await rpc("tools/call", { name: "crm_list_stages", arguments: {} });
     expect(error ?? result?.isError).toBeTruthy();
+  });
+
+  test("deleting a prospect without confirmation is refused before any query", async () => {
+    const { result } = await rpc(
+      "tools/call",
+      { name: "crm_delete_lead", arguments: { personId: "00000000-0000-4000-8000-000000000001", confirm: false } },
+      { caller: FULL },
+    );
+    expect(result!.isError).toBe(true);
+    expect(JSON.stringify(result!.content)).toContain("confirm: true");
   });
 
   test("list filters that belong to another view are refused before any query", async () => {

@@ -52,6 +52,13 @@ if [ "${1:-}" = "bun" ] && [ "${2:-}" = "server.js" ]; then
         echo "agentsdr: database setup failed (see above); not starting. Check DATABASE_URL, or set AGENTSDR_SKIP_DB_SETUP=true to skip this step." >&2
         exit 1
       fi
+      # The snapshot in db/schema.sql predates tables and columns the
+      # pipeline list reads. An install created from the snapshot fails
+      # crm_list_records until they exist. The script only adds what is missing.
+      if ! bun scripts/db/ensure-crm-list-schema.ts; then
+        echo "agentsdr: could not prepare the CRM list schema (see above); not starting." >&2
+        exit 1
+      fi
       # A public demo rebuilds its fictional data when this image's schema or
       # seed differs from what built the database (no migrations run there).
       # It swaps the new data in at once and keeps the old on a failure.
