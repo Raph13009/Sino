@@ -1,0 +1,33 @@
+name: CRM image visibility
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/crm-image-visibility.yml
+  workflow_run:
+    workflows: ["CRM image"]
+    types: [completed]
+
+permissions:
+  packages: write
+
+jobs:
+  public:
+    if: ${{ github.event_name == 'push' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make the container package public
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -sS -o /tmp/pkg-visibility.json -w "%{http_code}" -X PATCH \
+            -H "Authorization: Bearer ${TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/user/packages/container/opopa-crm/visibility \
+            -d '{"visibility":"public"}')
+          echo "visibility_http_${code}"
+          if [ "$code" != "200" ] && [ "$code" != "204" ]; then
+            python3 -c 'import json; d=json.load(open("/tmp/pkg-visibility.json")); print(d.get("message","no message"))'
+            exit 1
+          fi
