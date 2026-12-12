@@ -40,6 +40,8 @@ are connected later inside the app, not in the environment.
 
 ## Deploy
 
-Dokploy builds `crm/Dockerfile` from this repository. One replica only.
+GitHub Actions builds `crm/Dockerfile` and pushes `ghcr.io/raph13009/opopa-crm:main`.
+Dokploy pulls that image and does not compile on the server: an on-server
+`next build` was killed with exit 137. One replica only.
 PostgreSQL stays on the Docker network and is not published.
 Production origin, once the hostname is validated: `https://crm.opopa-partners.com`.

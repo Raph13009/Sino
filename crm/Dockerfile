@@ -9,6 +9,9 @@ FROM oven/bun:1-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# The uncapped Next.js build was killed (exit 137) on the shared server.
+# GitHub Actions builds this image; the heap cap keeps that runner inside its memory.
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 RUN bun run build
 # The demo seed as one file, for a public demo (DEMO_MODE=true) to rebuild its
 # own database when the schema or seed changes (scripts/db/demo-sync.ts).
