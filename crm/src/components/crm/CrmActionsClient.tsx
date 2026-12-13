@@ -769,13 +769,16 @@ export function describeAction(action: Action, categories: Data[], pipeline: boo
     : dueState === "follow_up_ready" || dueState === "auto_follow_up" ? RiMailSendLine
     : dueState === "follow_up" ? RiCalendarScheduleLine
     : RiTimeLine;
-  const name = displayName({ ...action, ...record });
+  const personName = displayName({ ...action, ...record });
+  const dealTitle = typeof record.title === "string" ? record.title.trim() : "";
+  const name = dealTitle || personName;
   // The channel already shows on the avatar, so the line under the name says
   // which company this is — its domain, or the email's when no company is
   // linked — rather than repeating the address or profile URL.
   const companyDomain = company.domain ? String(company.domain)
     : person.email ? String(person.email).split("@")[1] ?? "" : "";
-  const companyLabel = companyDomain || (company.name ? String(company.name) : "");
+  const companyText = companyDomain || (company.name ? String(company.name) : "");
+  const companyLabel = dealTitle ? [personName, companyText].filter(Boolean).join(" · ") : companyText;
   const latestReplyFull = String(inbound.bodyText ?? action.latestInboundExcerpt ?? "").trim();
   const latestReply = String(action.latestInboundExcerpt ?? "").replace(/\s+/g, " ").trim();
   // A call-only record has no reply to quote: the call it follows up stands in.

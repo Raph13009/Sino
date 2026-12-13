@@ -371,6 +371,12 @@ export const crmRecords = pgTable(
      * `stuck` action group.
      */
     stageEnteredAt: timestamp("stage_entered_at", { withTimezone: true }),
+    /**
+     * Name of a manually opened opportunity. Empty on records created from a
+     * reply; the pipeline then keeps showing the person's name.
+     * scripts/db/ensure-crm-list-schema.ts.
+     */
+    title: text("title"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -1576,3 +1582,50 @@ export const crmRecordFields = pgTable(
 
 export type CrmRecordField = typeof crmRecordFields.$inferSelect;
 export type NewCrmRecordField = typeof crmRecordFields.$inferInsert;
+
+/**
+ * Extra people on one opportunity. The record's person_id stays the primary
+ * contact; everyone else is a row here. scripts/db/ensure-crm-list-schema.ts.
+ */
+export const crmRecordParticipants = pgTable(
+  "crm_record_participants",
+  {
+    organizationId: uuid("organization_id").notNull().references(() => organizations.id),
+    id: uuid("id").primaryKey().defaultRandom(),
+    recordId: uuid("record_id").notNull().references(() => crmRecords.id, { onDelete: "cascade" }),
+    personId: uuid("person_id").notNull(),
+    role: text("role").notNull().default("participant"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("crm_record_participants_record_person_uq").on(table.recordId, table.personId),
+    index("crm_record_participants_org_idx").on(table.organizationId),
+    index("crm_record_participants_person_idx").on(table.personId),
+  ],
+);
+
+/**
+ * An interaction typed in by hand, or copied from a LinkedIn thread Unipile
+ * already has. Writing a row never sends a message and never starts a sequence.
+ */
+export const manualInteractions = pgTable(
+  "manual_interactions",
+  {
+    organizationId: uuid("organization_id").notNull().references(() => organizations.id),
+    id: uuid("id").primaryKey().defaultRandom(),
+    personId: uuid("person_id").notNull(),
+    recordId: uuid("record_id").references(() => crmRecords.id, { onDelete: "set null" }),
+    channel: text("channel").notNull(),
+    direction: text("direction").notNull(),
+    body: text("body").notNull(),
+    occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull(),
+    source: text("source").notNull().default("manual"),
+    externalId: text("external_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("manual_interactions_person_idx").on(table.organizationId, table.personId, table.occurredAt),
+    index("manual_interactions_record_idx").on(table.recordId),
+    uniqueIndex("manual_interactions_external_uq").on(table.organizationId, table.externalId),
+  ],
+);

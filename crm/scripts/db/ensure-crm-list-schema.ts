@@ -196,9 +196,50 @@ const STATEMENTS = [
   `ALTER TABLE crm_meetings ADD CONSTRAINT crm_meetings_outcome_source_chk
      CHECK (outcome_source IS NULL OR outcome_source IN ('person', 'fathom'))`,
   `ALTER TABLE crm_drafts ADD COLUMN IF NOT EXISTS meeting_action jsonb`,
+  `ALTER TABLE crm_records ADD COLUMN IF NOT EXISTS title text`,
+  `CREATE TABLE IF NOT EXISTS crm_record_participants (
+     organization_id uuid NOT NULL REFERENCES organizations(id),
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     record_id uuid NOT NULL REFERENCES crm_records(id) ON DELETE CASCADE,
+     person_id uuid NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+     role text NOT NULL DEFAULT 'participant',
+     created_at timestamptz NOT NULL DEFAULT now(),
+     CONSTRAINT crm_record_participants_role_chk CHECK (role IN ('primary', 'participant'))
+   )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS crm_record_participants_record_person_uq
+     ON crm_record_participants (record_id, person_id)`,
+  `CREATE INDEX IF NOT EXISTS crm_record_participants_org_idx ON crm_record_participants (organization_id)`,
+  `CREATE INDEX IF NOT EXISTS crm_record_participants_person_idx ON crm_record_participants (person_id)`,
+  `CREATE TABLE IF NOT EXISTS manual_interactions (
+     organization_id uuid NOT NULL REFERENCES organizations(id),
+     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+     person_id uuid NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+     record_id uuid REFERENCES crm_records(id) ON DELETE SET NULL,
+     channel text NOT NULL,
+     direction text NOT NULL,
+     body text NOT NULL,
+     occurred_at timestamptz NOT NULL,
+     source text NOT NULL DEFAULT 'manual',
+     external_id text,
+     created_at timestamptz NOT NULL DEFAULT now(),
+     CONSTRAINT manual_interactions_channel_chk CHECK (channel IN ('linkedin', 'email', 'phone', 'meeting')),
+     CONSTRAINT manual_interactions_direction_chk CHECK (direction IN ('inbound', 'outbound')),
+     CONSTRAINT manual_interactions_source_chk CHECK (source IN ('manual', 'unipile'))
+   )`,
+  `CREATE INDEX IF NOT EXISTS manual_interactions_person_idx
+     ON manual_interactions (organization_id, person_id, occurred_at)`,
+  `CREATE INDEX IF NOT EXISTS manual_interactions_record_idx ON manual_interactions (record_id)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS manual_interactions_external_uq
+     ON manual_interactions (organization_id, external_id) WHERE external_id IS NOT NULL`,
 ];
 
-const EXPECTED_TABLES = ["crm_whatsapp_groups", "crm_whatsapp_group_members", "station_group_jobs"] as const;
+const EXPECTED_TABLES = [
+  "crm_whatsapp_groups",
+  "crm_whatsapp_group_members",
+  "station_group_jobs",
+  "crm_record_participants",
+  "manual_interactions",
+] as const;
 
 async function main() {
   const url = process.env.DATABASE_URL;
@@ -215,7 +256,10 @@ async function main() {
     });
     const rows = await sql<{ table_name: string }[]>`
       select table_name from information_schema.tables
-      where table_schema = 'public' and table_name in ('crm_whatsapp_groups', 'crm_whatsapp_group_members', 'station_group_jobs')`;
+      where table_schema = 'public' and table_name in (
+        'crm_whatsapp_groups', 'crm_whatsapp_group_members', 'station_group_jobs',
+        'crm_record_participants', 'manual_interactions'
+      )`;
     const present = new Set(rows.map((row) => row.table_name));
     const missing = EXPECTED_TABLES.filter((table) => !present.has(table));
     if (missing.length) throw new Error(`Missing after migration: ${missing.join(", ")}`);

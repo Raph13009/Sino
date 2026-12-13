@@ -5,6 +5,7 @@ import type { McpCaller } from "./caller";
 import { appBaseUrl } from "./oauth";
 import { registerCrmTools } from "./tools/crm";
 import { registerLeadTools } from "./tools/leads";
+import { registerManualTools } from "./tools/manual";
 
 /**
  * AgentSDR's MCP server: AI assistants (Claude, Claude Desktop, Claude Code,
@@ -23,6 +24,8 @@ export const MCP_SERVER_VERSION = "1.0.0";
 export const MCP_INSTRUCTIONS = `AgentSDR is a sales outreach platform. These tools work its CRM, where every lead who replied to outreach (email, LinkedIn, WhatsApp) has a record. The "Action required" queue is what the team has to do next.
 
 Prospects (people you have not written to yet) are separate from CRM records. Use crm_search_leads, crm_create_lead, crm_update_lead and crm_delete_lead for them. Creating a prospect does not start a campaign and does not send anything. crm_list_records only lists people who already have a CRM record.
+
+A person can also be opened by hand, with no campaign and no reply detected in AgentSDR: crm_create_opportunity, crm_add_opportunity_contact, crm_set_opportunity_stage, crm_log_interaction, crm_add_follow_up. Companies are crm_get_company, crm_update_company and crm_merge_companies. crm_sync_linkedin only copies an existing thread when Unipile is already connected. None of these send a message. crm_move_stage is the other stage tool: it continues a reply's sequence. Use crm_set_opportunity_stage when the user is updating the pipeline by hand and must not send anything.
 
 Typical flow:
 1. crm_list_records — the Action required queue by default (counts per group, newest first). To find leads in a stage ("the interested ones") or a person who already replied, use view \`open\` with \`stage\` / \`search\`; closed records are view \`closed\`. To find or add a prospect who has not replied, use crm_search_leads and crm_create_lead.
@@ -60,6 +63,7 @@ function buildServer(context: McpRequestContext): McpServer {
   const scopes = caller?.scopes ?? [];
   registerCrmTools(server, scopes);
   registerLeadTools(server, scopes);
+  registerManualTools(server, scopes);
   return server;
 }
 

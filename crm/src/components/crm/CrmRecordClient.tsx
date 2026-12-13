@@ -28,6 +28,7 @@ import {
   RiUserLine,
 } from "@remixicon/react";
 import { DraftRecipients } from "./DraftRecipients";
+import { OpportunitySide } from "./OpportunitySide";
 import * as Badge from "@/components/alignui/badge";
 import * as Button from "@/components/alignui/button";
 import * as Dropdown from "@/components/alignui/dropdown";
@@ -316,6 +317,7 @@ export default function CrmRecordClient({ recordId, variant = "page" }: { record
         onCallStarted={() => setCallsRefreshKey((key) => key + 1)}
         activity={<ActivityDrawer events={events} drafts={drafts} sendAttempts={sendAttempts} />}
       />
+      <OpportunitySide recordId={recordId} />
 
       {notice && <div role="status" className="flex items-center gap-2 rounded-xl bg-success-lighter px-4 py-2.5 text-paragraph-sm text-success-dark ring-1 ring-inset ring-success-light"><RiCheckLine className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1">{notice}</span><button type="button" onClick={() => setNotice("")} className="text-label-xs opacity-70 hover:opacity-100">Dismiss</button></div>}
       {error && <ErrorState message={error} onRetry={() => void load()} />}

@@ -34,7 +34,8 @@ function SkeletonRow({ index }: { index: number }) {
 function PersonTableRow({ row }: { row: PersonRow }) {
   const router = useRouter();
   const { person, company, campaigns, crm } = row;
-  const href = crm ? `/crm/records/${crm.recordId}` : null;
+  const href = `/leads/people/${person.id}`;
+  const recordHref = crm ? `/crm/records/${crm.recordId}` : null;
   const name = person.fullName || "Unnamed person";
   const companyName = company ? company.name || company.domain : null;
   return (
@@ -59,7 +60,11 @@ function PersonTableRow({ row }: { row: PersonRow }) {
         {company ? (
           <div className="flex min-w-0 items-center gap-2.5">
             <CompanyFavicon domain={company.domain} className="size-7" />
-            <TwoLine primary={companyName} primaryTitle={companyName ?? undefined} secondary={company.name && company.name !== company.domain ? company.domain : null} />
+            <TwoLine
+              primary={<Link href={`/leads/companies/${company.id}`} onClick={stop} className="hover:underline hover:decoration-stroke-sub-300 hover:underline-offset-2">{companyName}</Link>}
+              primaryTitle={companyName ?? undefined}
+              secondary={company.name && company.name !== company.domain ? company.domain : null}
+            />
           </div>
         ) : <Empty label="No company" />}
       </Table.Cell>
@@ -73,11 +78,11 @@ function PersonTableRow({ row }: { row: PersonRow }) {
               <Button.Root variant="neutral" mode="ghost" size="xsmall" aria-label={`More actions for ${name}`}><Button.Icon as={RiMore2Line} /></Button.Root>
             </Dropdown.Trigger>
             <Dropdown.Content>
-              {href && <Dropdown.Item onSelect={() => router.push(href)}><Dropdown.ItemIcon as={RiUserSearchLine} />Open CRM record</Dropdown.Item>}
+              <Dropdown.Item onSelect={() => router.push(href)}><Dropdown.ItemIcon as={RiUserSearchLine} />Open contact</Dropdown.Item>
+              {recordHref && <Dropdown.Item onSelect={() => router.push(recordHref)}><Dropdown.ItemIcon as={RiUserSearchLine} />Open CRM record</Dropdown.Item>}
               {person.linkedinUrl && <Dropdown.Item onSelect={() => window.open(linkedInPersonHref(person.linkedinUrl as string), "_blank", "noopener,noreferrer")}><Dropdown.ItemIcon as={RiExternalLinkLine} />Open LinkedIn profile</Dropdown.Item>}
               {person.email && <Dropdown.Item onSelect={() => void navigator.clipboard?.writeText(person.email as string)}><Dropdown.ItemIcon as={RiFileCopyLine} />Copy email</Dropdown.Item>}
               {person.phone && <Dropdown.Item onSelect={() => void navigator.clipboard?.writeText(person.phone as string)}><Dropdown.ItemIcon as={RiPhoneLine} />Copy phone</Dropdown.Item>}
-              {!href && !person.linkedinUrl && !person.email && !person.phone && <div className="p-2 text-paragraph-sm text-text-soft-400">No actions available</div>}
             </Dropdown.Content>
           </Dropdown.Root>
         </div>

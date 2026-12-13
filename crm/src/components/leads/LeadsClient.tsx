@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { RiArrowDownLine, RiArrowLeftSLine, RiArrowRightSLine, RiArrowUpLine, RiDownloadLine, RiMore2Line, RiSearchLine, RiTable2, RiUpload2Line, RiUserSearchLine, RiBuilding2Line, RiUserLine } from "@remixicon/react";
 import * as Button from "@/components/alignui/button";
 import * as Dropdown from "@/components/alignui/dropdown";
@@ -61,6 +61,7 @@ function pageItems(current: number, pages: number): Array<number | "gap-start" |
 
 export default function LeadsClient({ initialTab, initialRows, initialTotal }: Props) {
   const pathname = usePathname();
+  const router = useRouter();
   const [tab, setTab] = useState<LeadsTab>(initialTab);
   const [peopleState, setPeopleState] = useState(freshPeople);
   const [companiesState, setCompaniesState] = useState(freshCompanies);
@@ -118,14 +119,9 @@ export default function LeadsClient({ initialTab, initialRows, initialTotal }: P
     window.history.replaceState(null, "", `${pathname}?tab=${next}`);
   };
 
-  // A company row opens the People tab searched to its domain.
+  // A company row opens its page: the people there, and the opportunities.
   const openCompany = (row: CompanyRow) => {
-    setError("");
-    setLoading(false);
-    setPeopleState({ ...freshPeople(), query: row.company.domain });
-    setPeopleData(null);
-    setTab("people");
-    window.history.replaceState(null, "", `${pathname}?tab=people`);
+    router.push(`/leads/companies/${row.company.id}`);
   };
 
   const patch = useCallback((change: Partial<ListState<PeopleFilters | null>>) => {

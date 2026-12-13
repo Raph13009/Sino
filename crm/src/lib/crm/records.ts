@@ -195,8 +195,13 @@ export async function getOrCreateCrmRecordForCall(
   input: {
     personId: string;
     pipelineId?: string;
-    /** A call, or a meeting on a connected calendar (src/lib/meetings/matching.ts), which earns a record the same way. */
-    cause: "first_call" | "first_meeting";
+    /**
+     * A call, a meeting on a connected calendar (src/lib/meetings/matching.ts),
+     * or a record opened by hand (src/lib/crm/manual.ts). None of these starts
+     * a sequence: a sequence runs on a conversation, which this record gets
+     * only from the person's first reply.
+     */
+    cause: "first_call" | "first_meeting" | "manual";
     actorType: CrmEventActor;
     actorRef?: string | null;
   },

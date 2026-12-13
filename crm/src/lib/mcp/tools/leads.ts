@@ -40,7 +40,7 @@ function shapeProspect(person: PersonRow, company: CompanyRow | null, baseUrl: s
     status: rawText(raw, "status"),
     source: person.source,
     notes: rawText(raw, "notes"),
-    url: `${baseUrl}/leads`,
+    url: `${baseUrl}/leads/people/${person.id}`,
   };
 }
 
