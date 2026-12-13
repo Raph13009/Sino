@@ -195,6 +195,16 @@ const STATEMENTS = [
   `ALTER TABLE crm_meetings DROP CONSTRAINT IF EXISTS crm_meetings_outcome_source_chk`,
   `ALTER TABLE crm_meetings ADD CONSTRAINT crm_meetings_outcome_source_chk
      CHECK (outcome_source IS NULL OR outcome_source IN ('person', 'fathom'))`,
+  // Opening a record reads crm_meetings.answer. The column arrived in
+  // scripts/add-meeting-answers.ts after this database was created.
+  `ALTER TABLE crm_meetings ADD COLUMN IF NOT EXISTS answer text`,
+  `ALTER TABLE crm_meetings ADD COLUMN IF NOT EXISTS answer_notes text`,
+  `ALTER TABLE crm_meetings DROP CONSTRAINT IF EXISTS crm_meetings_answer_chk`,
+  `ALTER TABLE crm_meetings ADD CONSTRAINT crm_meetings_answer_chk CHECK (answer IS NULL OR answer IN
+     ('next_step', 'no_show', 'rescheduled', 'not_interested', 'not_now', 'undecided', 'will_install', 'app_installed'))`,
+  `ALTER TABLE call_recordings ADD COLUMN IF NOT EXISTS review_state text NOT NULL DEFAULT 'none'`,
+  `ALTER TABLE call_recordings DROP CONSTRAINT IF EXISTS call_recordings_review_state_chk`,
+  `ALTER TABLE call_recordings ADD CONSTRAINT call_recordings_review_state_chk CHECK (review_state IN ('none', 'ignored'))`,
   `ALTER TABLE crm_drafts ADD COLUMN IF NOT EXISTS meeting_action jsonb`,
   `ALTER TABLE crm_records ADD COLUMN IF NOT EXISTS title text`,
   `CREATE TABLE IF NOT EXISTS crm_record_participants (
@@ -263,6 +273,13 @@ async function main() {
     const present = new Set(rows.map((row) => row.table_name));
     const missing = EXPECTED_TABLES.filter((table) => !present.has(table));
     if (missing.length) throw new Error(`Missing after migration: ${missing.join(", ")}`);
+    const columns = await sql<{ column_name: string }[]>`
+      select column_name from information_schema.columns
+      where table_schema = 'public' and table_name = 'crm_meetings'
+        and column_name in ('answer', 'answer_notes')`;
+    const presentColumns = new Set(columns.map((row) => row.column_name));
+    const missingColumns = ["answer", "answer_notes"].filter((column) => !presentColumns.has(column));
+    if (missingColumns.length) throw new Error(`Missing after migration: crm_meetings.${missingColumns.join(", crm_meetings.")}`);
     console.log("crm list schema present");
   } finally {
     await sql.close();
