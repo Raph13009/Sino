@@ -3,6 +3,7 @@ import "server-only";
 import { createMcpHandler, McpServer, type McpRequestContext } from "@modelcontextprotocol/server";
 import type { McpCaller } from "./caller";
 import { appBaseUrl } from "./oauth";
+import { registerCampaignTools } from "./tools/campaigns";
 import { registerCrmTools } from "./tools/crm";
 import { registerLeadTools } from "./tools/leads";
 import { registerManualTools } from "./tools/manual";
@@ -18,7 +19,7 @@ import { registerManualTools } from "./tools/manual";
  * the app can follow as their own files registered here.
  */
 
-export const MCP_SERVER_VERSION = "1.0.0";
+export const MCP_SERVER_VERSION = "1.1.0";
 
 /** What every connected assistant is told up front: how the CRM works and how to act in it safely. */
 export const MCP_INSTRUCTIONS = `AgentSDR is a sales outreach platform. These tools work its CRM, where every lead who replied to outreach (email, LinkedIn, WhatsApp) has a record. The "Action required" queue is what the team has to do next.
@@ -27,6 +28,10 @@ Prospects (people you have not written to yet) are separate from CRM records. Us
 
 A person can also be opened by hand, with no campaign and no reply detected in AgentSDR: crm_create_opportunity, crm_add_opportunity_contact, crm_set_opportunity_stage, crm_log_interaction, crm_add_follow_up. Companies are crm_get_company, crm_update_company and crm_merge_companies. crm_sync_linkedin only copies an existing thread when Unipile is already connected. None of these send a message. crm_move_stage is the other stage tool: it continues a reply's sequence. Use crm_set_opportunity_stage when the user is updating the pipeline by hand and must not send anything.
 
+Who works a lead: crm_list_members lists the team. crm_assign_leads sets the Assigned column for one or more prospects. crm_set_record_owner sets the owner of an opportunity. Pass a name, an email, a user id, \`me\`, or \`unassigned\`. People you do not pass are left unchanged. Neither tool enrolls a campaign or sends a message.
+
+An email campaign and a CRM sequence are different. A campaign (crm_list_campaigns, crm_get_campaign, crm_save_campaign, crm_add_campaign_leads, crm_set_campaign_status) is the first contact: Outreach → Email → Campaigns. It stays a draft until crm_set_campaign_status sets status active, and that launch sends real email. A CRM sequence (crm_list_sequences, crm_get_sequence, crm_save_sequence, crm_publish_sequence, crm_assign_sequence, crm_set_sequence_autosend, crm_control_record_sequence) runs only after someone has replied. Publishing or assigning a sequence does not send. Turning autoSendFollowUps or autoSendReply on, or resuming a record's sequence, can send later.
+
 Typical flow:
 1. crm_list_records — the Action required queue by default (counts per group, newest first). To find leads in a stage ("the interested ones") or a person who already replied, use view \`open\` with \`stage\` / \`search\`; closed records are view \`closed\`. To find or add a prospect who has not replied, use crm_search_leads and crm_create_lead.
 2. crm_get_record — read the whole conversation, the lead's details and the AI's draft before deciding anything.
@@ -34,7 +39,7 @@ Typical flow:
 4. Act: review the AI's draft (crm_update_draft / crm_regenerate_draft) and send it (crm_send_draft), or write one (crm_write_draft); confirm or correct the AI's reading of a reply (crm_review_classification); move the stage when something happened (crm_move_stage); snooze, close, or mark Do Not Contact.
 
 Rules:
-- Sending is real and cannot be undone. Unless the user explicitly asked you to send without checking, show them the exact text (and who it goes to) and wait for a yes before crm_send_draft.
+- Sending is real and cannot be undone. Unless the user explicitly asked you to send without checking, show them the exact text (and who it goes to) and wait for a yes before crm_send_draft. Launching a campaign, turning a sequence's automatic send on, adding people to a campaign that is already active, and resuming a record's sequence are the same: wait for a yes, then pass confirm true.
 - Write as the sender, in the thread's language and tone. Never invent facts, prices, meetings or promises that are not in the thread, the record, Knowledge or what the user told you.
 - Ids come only from these tools. Drafts carry a \`revision\` and records a \`contextVersion\`; if a call says the record or draft changed, read it again and retry with the new value — do not guess.
 - Stage = category (customer, interested, not_interested, other) plus an optional sub-stage from crm_list_stages. Sending a reply or moving a stage starts that stage's follow-up sequence automatically.
@@ -64,6 +69,7 @@ function buildServer(context: McpRequestContext): McpServer {
   registerCrmTools(server, scopes);
   registerLeadTools(server, scopes);
   registerManualTools(server, scopes);
+  registerCampaignTools(server, scopes);
   return server;
 }
 

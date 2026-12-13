@@ -44,34 +44,49 @@ describe("AgentSDR MCP server", () => {
     const tools = result!.tools as Tool[];
     const names = tools.map((tool) => tool.name).sort();
     expect(names).toEqual([
+      "crm_add_campaign_leads",
       "crm_add_follow_up",
       "crm_add_opportunity_contact",
       "crm_add_task",
+      "crm_assign_leads",
+      "crm_assign_sequence",
       "crm_close_record",
       "crm_complete_task",
+      "crm_control_record_sequence",
       "crm_create_lead",
       "crm_create_opportunity",
       "crm_delete_lead",
       "crm_discard_draft",
       "crm_get_call",
+      "crm_get_campaign",
       "crm_get_company",
       "crm_get_knowledge",
       "crm_get_record",
+      "crm_get_sequence",
       "crm_get_writing_guide",
+      "crm_list_campaigns",
       "crm_list_interactions",
+      "crm_list_members",
       "crm_list_records",
+      "crm_list_sequences",
       "crm_list_stages",
       "crm_list_tasks",
       "crm_log_interaction",
       "crm_merge_companies",
       "crm_move_stage",
+      "crm_publish_sequence",
       "crm_regenerate_draft",
       "crm_review_classification",
+      "crm_save_campaign",
+      "crm_save_sequence",
       "crm_schedule_follow_up",
       "crm_search_leads",
       "crm_send_draft",
+      "crm_set_campaign_status",
       "crm_set_do_not_contact",
       "crm_set_opportunity_stage",
+      "crm_set_record_owner",
+      "crm_set_sequence_autosend",
       "crm_snooze",
       "crm_sync_linkedin",
       "crm_update_company",
@@ -89,12 +104,17 @@ describe("AgentSDR MCP server", () => {
     const readOnly = tools.filter((tool) => tool.annotations.readOnlyHint).map((tool) => tool.name).sort();
     expect(readOnly).toEqual([
       "crm_get_call",
+      "crm_get_campaign",
       "crm_get_company",
       "crm_get_knowledge",
       "crm_get_record",
+      "crm_get_sequence",
       "crm_get_writing_guide",
+      "crm_list_campaigns",
       "crm_list_interactions",
+      "crm_list_members",
       "crm_list_records",
+      "crm_list_sequences",
       "crm_list_stages",
       "crm_list_tasks",
       "crm_search_leads",
@@ -108,12 +128,17 @@ describe("AgentSDR MCP server", () => {
     const { result } = await rpc("tools/list", {}, { caller: READ_ONLY });
     expect((result!.tools as Tool[]).map((tool) => tool.name).sort()).toEqual([
       "crm_get_call",
+      "crm_get_campaign",
       "crm_get_company",
       "crm_get_knowledge",
       "crm_get_record",
+      "crm_get_sequence",
       "crm_get_writing_guide",
+      "crm_list_campaigns",
       "crm_list_interactions",
+      "crm_list_members",
       "crm_list_records",
+      "crm_list_sequences",
       "crm_list_stages",
       "crm_list_tasks",
       "crm_search_leads",
@@ -134,6 +159,16 @@ describe("AgentSDR MCP server", () => {
   test("a call that reaches a tool without a caller is refused", async () => {
     const { result, error } = await rpc("tools/call", { name: "crm_list_stages", arguments: {} });
     expect(error ?? result?.isError).toBeTruthy();
+  });
+
+  test("launching a campaign without confirmation is refused before any query", async () => {
+    const { result } = await rpc(
+      "tools/call",
+      { name: "crm_set_campaign_status", arguments: { campaignId: "00000000-0000-4000-8000-000000000001", status: "active", confirm: false } },
+      { caller: FULL },
+    );
+    expect(result!.isError).toBe(true);
+    expect(JSON.stringify(result!.content)).toContain("confirm: true");
   });
 
   test("deleting a prospect without confirmation is refused before any query", async () => {
