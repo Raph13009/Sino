@@ -70,7 +70,7 @@ function stageLabel(value: string | null) {
   return STAGES.find((stage) => stage.value === value)?.label ?? "Not in a pipeline";
 }
 
-export function PersonFile({ personId }: { personId: string }) {
+export function PersonFile({ personId, variant = "page", onOpenPerson }: { personId: string; variant?: "page" | "panel"; onOpenPerson?: (personId: string) => void }) {
   const [data, setData] = useState<Dossier | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -236,30 +236,43 @@ export function PersonFile({ personId }: { personId: string }) {
     await load();
   }
 
+  const panel = variant === "panel";
+  const frame = (node: React.ReactNode) => panel ? <div className="px-4 py-4">{node}</div> : <PageContainer>{node}</PageContainer>;
+
   if (!data && !error) {
-    return <PageContainer><p className="text-paragraph-sm text-text-sub-600">Loading contact…</p></PageContainer>;
+    return frame(<p className="text-paragraph-sm text-text-sub-600">Loading contact…</p>);
   }
   if (!data) {
-    return <PageContainer><ErrorState message={error} onRetry={() => void load()} /></PageContainer>;
+    return frame(<ErrorState message={error} onRetry={() => void load()} />);
   }
 
   const person = data.person;
   const linkedinHref = person.linkedinUrl ? `https://www.linkedin.com/in/${person.linkedinUrl}` : null;
 
-  return (
-    <PageContainer>
-      <PageHeader
-        back={{ href: "/leads", label: "Leads" }}
-        title={person.fullName}
-        description={person.title || "No job title yet"}
-        badge={<Badge tone={data.opportunities[0]?.categoryKey === "interested" ? "success" : "neutral"}>{stageLabel(data.opportunities[0]?.categoryKey ?? null)}</Badge>}
-      />
-      {error && <div className="mt-4"><ErrorState message={error} /></div>}
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+  const body = (
+    <>
+      {panel ? (
+        <div className="mb-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="min-w-0 truncate text-label-md text-text-strong-950">{person.fullName}</h2>
+            <Badge tone={data.opportunities[0]?.categoryKey === "interested" ? "success" : "neutral"}>{stageLabel(data.opportunities[0]?.categoryKey ?? null)}</Badge>
+          </div>
+          <p className="mt-0.5 truncate text-paragraph-xs text-text-sub-600">{person.title || "No job title yet"}</p>
+        </div>
+      ) : (
+        <PageHeader
+          back={{ href: "/leads", label: "Leads" }}
+          title={person.fullName}
+          description={person.title || "No job title yet"}
+          badge={<Badge tone={data.opportunities[0]?.categoryKey === "interested" ? "success" : "neutral"}>{stageLabel(data.opportunities[0]?.categoryKey ?? null)}</Badge>}
+        />
+      )}
+      {error && <div className={panel ? "mb-4" : "mt-4"}><ErrorState message={error} /></div>}
+      <div className={panel ? "grid gap-4" : "mt-6 grid gap-4 lg:grid-cols-2"}>
         <Frame>
           <FrameHeader title="Contact" description="Saved on the person. Nothing here sends a message." />
           <FramePanel>
-            <form className="grid gap-3 sm:grid-cols-2" onSubmit={(event) => void saveContact(event)}>
+            <form className={panel ? "grid gap-3" : "grid gap-3 sm:grid-cols-2"} onSubmit={(event) => void saveContact(event)}>
               <Field label="First name"><Input.Input name="firstName" defaultValue={person.firstName ?? ""} className={fieldClass} /></Field>
               <Field label="Last name"><Input.Input name="lastName" defaultValue={person.lastName ?? ""} className={fieldClass} /></Field>
               <Field label="Job title"><Input.Input name="title" defaultValue={person.title ?? ""} className={fieldClass} /></Field>
@@ -269,13 +282,13 @@ export function PersonFile({ personId }: { personId: string }) {
               <Field label="LinkedIn"><Input.Input name="linkedinUrl" defaultValue={person.linkedinUrl ?? ""} className={fieldClass} /></Field>
               <Field label="Company"><Input.Input name="company" defaultValue={data.company?.name ?? ""} className={fieldClass} /></Field>
               <Field label="Domain"><Input.Input name="companyDomain" defaultValue={data.company?.domain ?? ""} className={fieldClass} /></Field>
-              <div className="sm:col-span-2">
+              <div className={panel ? undefined : "sm:col-span-2"}>
                 <label className="block">
                   <span className="mb-1.5 block text-label-xs text-text-sub-600">Notes</span>
                   <textarea name="notes" defaultValue={person.notes} rows={4} className="w-full rounded-lg bg-bg-white-0 px-3 py-2 text-paragraph-sm text-text-strong-950 shadow-regular-xs outline-none ring-1 ring-inset ring-stroke-soft-200 focus:ring-stroke-strong-950" />
                 </label>
               </div>
-              <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+              <div className={panel ? "flex flex-wrap items-center gap-3" : "flex flex-wrap items-center gap-3 sm:col-span-2"}>
                 <Button.Root type="submit" variant="primary" mode="filled" size="small" disabled={saving}>Save contact</Button.Root>
                 {data.company && <Link href={`/leads/companies/${data.company.id}`} className="text-label-sm text-text-sub-600 underline-offset-2 hover:underline">{data.company.name || data.company.domain}</Link>}
                 {linkedinHref && <a href={linkedinHref} target="_blank" rel="noreferrer" className="text-label-sm text-text-sub-600 underline-offset-2 hover:underline">LinkedIn profile</a>}
@@ -303,7 +316,7 @@ export function PersonFile({ personId }: { personId: string }) {
                 <ul className="mt-2 space-y-1">
                   {deal.people.map((contact) => (
                     <li key={contact.personId} className="text-paragraph-xs text-text-sub-600">
-                      <Link href={`/leads/people/${contact.personId}`} className="hover:underline">{contact.name}</Link>
+                      {onOpenPerson ? <button type="button" onClick={() => onOpenPerson(contact.personId)} className="hover:underline">{contact.name}</button> : <Link href={`/leads/people/${contact.personId}`} className="hover:underline">{contact.name}</Link>}
                       {contact.role === "primary" ? " · primary" : ""}
                     </li>
                   ))}
@@ -357,7 +370,7 @@ export function PersonFile({ personId }: { personId: string }) {
               ))}
             </ul>
             <form className="grid gap-3" onSubmit={(event) => void addInteraction(event)}>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className={panel ? "grid gap-3" : "grid gap-3 sm:grid-cols-3"}>
                 <label className="block">
                   <span className="mb-1.5 block text-label-xs text-text-sub-600">Channel</span>
                   <select value={interaction.channel} onChange={(event) => setInteraction({ ...interaction, channel: event.target.value })} className="h-10 w-full rounded-lg bg-bg-white-0 px-3 text-paragraph-sm ring-1 ring-inset ring-stroke-soft-200">
@@ -402,6 +415,8 @@ export function PersonFile({ personId }: { personId: string }) {
           </FramePanel>
         </Frame>
       </div>
-    </PageContainer>
+    </>
   );
+
+  return frame(body);
 }

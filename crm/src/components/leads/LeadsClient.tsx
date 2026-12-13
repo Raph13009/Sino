@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { RiArrowDownLine, RiArrowLeftSLine, RiArrowRightSLine, RiArrowUpLine, RiDownloadLine, RiMore2Line, RiSearchLine, RiTable2, RiUpload2Line, RiUserSearchLine, RiBuilding2Line, RiUserLine } from "@remixicon/react";
+import { RiArrowDownLine, RiArrowLeftSLine, RiArrowRightSLine, RiArrowUpLine, RiCloseLine, RiDownloadLine, RiExpandDiagonalLine, RiMore2Line, RiSearchLine, RiTable2, RiUpload2Line, RiUserSearchLine, RiBuilding2Line, RiUserLine } from "@remixicon/react";
 import * as Button from "@/components/alignui/button";
 import * as Dropdown from "@/components/alignui/dropdown";
 import * as Input from "@/components/alignui/input";
@@ -16,6 +16,7 @@ import { PageContainer, PageHeader } from "@/components/page/PageHeader";
 import { PageTabs } from "@/components/page/PageTabs";
 import { cn } from "@/utils/cn";
 import { CompaniesTable } from "./CompaniesTable";
+import { PersonFile } from "./PersonFile";
 import { LeadsFilterPopover, type Subcategory } from "./LeadsFilterPopover";
 import { PeopleImportModal } from "./PeopleImportModal";
 import { PeopleTable } from "./PeopleTable";
@@ -71,6 +72,7 @@ export default function LeadsClient({ initialTab, initialRows, initialTotal }: P
   const [error, setError] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const [showImport, setShowImport] = useState(false);
+  const [openPersonId, setOpenPersonId] = useState<string | null>(null);
   const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
   const skipUrl = useRef<string | null>(requestUrl(initialTab, initialTab === "people" ? freshPeople() : freshCompanies()));
 
@@ -112,7 +114,7 @@ export default function LeadsClient({ initialTab, initialRows, initialTotal }: P
     if (next === tab) return;
     setError("");
     setLoading(false);
-    if (next === "people") { setPeopleState(freshPeople()); setPeopleData(null); } else { setCompaniesState(freshCompanies()); setCompaniesData(null); }
+    if (next === "people") { setPeopleState(freshPeople()); setPeopleData(null); } else { setCompaniesState(freshCompanies()); setCompaniesData(null); setOpenPersonId(null); }
     setTab(next);
     // Native history, which Next keeps in sync with useSearchParams: the tab
     // lives in the URL without re-running the server page for rows we fetch here.
@@ -145,8 +147,20 @@ export default function LeadsClient({ initialTab, initialRows, initialTotal }: P
   const showEmpty = data !== null && !rowCount && !loading && !error;
   const refetch = () => setReloadToken((value) => value + 1);
 
+  useEffect(() => {
+    if (!openPersonId) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      setOpenPersonId(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openPersonId]);
+
   const table = isPeople
-    ? <PeopleTable rows={error ? [] : peopleData?.rows ?? null} sort={state.sort} direction={state.direction} onSort={onSort} loading={loading} />
+    ? <PeopleTable rows={error ? [] : peopleData?.rows ?? null} sort={state.sort} direction={state.direction} onSort={onSort} loading={loading} selectedId={openPersonId} onOpen={setOpenPersonId} />
     : <CompaniesTable rows={error ? [] : companiesData?.rows ?? null} sort={state.sort} direction={state.direction} onSort={onSort} loading={loading} onOpen={openCompany} />;
 
   const tabs = [
@@ -155,7 +169,8 @@ export default function LeadsClient({ initialTab, initialRows, initialTotal }: P
   ];
 
   return (
-    <main className="h-full w-full overflow-y-auto bg-bg-white-0">
+    <div className="absolute inset-0 flex min-h-0 bg-bg-white-0">
+    <main className="min-w-0 flex-1 overflow-y-auto">
       <PageContainer>
         <PageHeader
           title="Leads"
@@ -244,5 +259,24 @@ export default function LeadsClient({ initialTab, initialRows, initialTotal }: P
         {showImport && <PeopleImportModal onClose={() => setShowImport(false)} onImported={() => { setPeopleState(freshPeople()); refetch(); }} />}
       </PageContainer>
     </main>
+    {openPersonId && (
+      <aside className="flex w-[min(100%,26rem)] shrink-0 flex-col border-l border-stroke-soft-200 bg-bg-white-0 xl:w-[min(100%,32rem)]">
+        <div className="flex h-11 shrink-0 items-center justify-end gap-1 border-b border-stroke-soft-200 px-2">
+          <Button.Root variant="neutral" mode="ghost" size="xsmall" asChild>
+            <a href={`/leads/people/${openPersonId}`} title="Open this contact as a full page">
+              <Button.Icon as={RiExpandDiagonalLine} />
+              <span>Full page</span>
+            </a>
+          </Button.Root>
+          <Button.Root variant="neutral" mode="ghost" size="xsmall" aria-label="Close" title="Close (Esc)" onClick={() => setOpenPersonId(null)}>
+            <Button.Icon as={RiCloseLine} />
+          </Button.Root>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <PersonFile key={openPersonId} personId={openPersonId} variant="panel" onOpenPerson={setOpenPersonId} />
+        </div>
+      </aside>
+    )}
+    </div>
   );
 }
