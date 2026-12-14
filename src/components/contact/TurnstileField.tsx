@@ -21,7 +21,6 @@ type TurnstileRenderOptions = {
 };
 
 type TurnstileApi = {
-  ready: (callback: () => void) => void;
   render: (
     container: HTMLElement | string,
     options: TurnstileRenderOptions,
@@ -48,8 +47,8 @@ const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 
 /**
  * Explicit Turnstile widget in Managed mode.
- * Uses appearance "always" so the challenge UI is reliable on mobile Safari /
- * DevTools emulation (interaction-only + flexible can fail with "No available adapters").
+ * Do not call turnstile.ready() — Next.js Script loads api.js with async/defer,
+ * and ready() throws TurnstileError in that case (which crashed /contact).
  */
 export function TurnstileField({
   action,
@@ -76,51 +75,40 @@ export function TurnstileField({
       return;
     }
 
-    let cancelled = false;
+    if (widgetIdRef.current !== null) {
+      return;
+    }
 
-    const mount = () => {
-      if (cancelled || !containerRef.current || !window.turnstile) return;
-      if (widgetIdRef.current !== null) return;
-
-      try {
-        widgetIdRef.current = window.turnstile.render(containerRef.current, {
-          sitekey: SITE_KEY,
-          action,
-          appearance: "always",
-          theme: "light",
-          size: "normal",
-          retry: "auto",
-          "retry-interval": 8000,
-          callback: (value) => {
-            setFailed(false);
-            setToken(value);
-          },
-          "error-callback": () => {
-            setFailed(true);
-            setToken("");
-          },
-          "expired-callback": () => setToken(""),
-          "timeout-callback": () => {
-            setFailed(true);
-            setToken("");
-          },
-        });
-        setFailed(false);
-      } catch {
-        setFailed(true);
-        setToken("");
-      }
-    };
-
-    // Prefer turnstile.ready so adapters are registered before render.
-    if (typeof window.turnstile.ready === "function") {
-      window.turnstile.ready(mount);
-    } else {
-      mount();
+    try {
+      widgetIdRef.current = window.turnstile.render(containerRef.current, {
+        sitekey: SITE_KEY,
+        action,
+        appearance: "always",
+        theme: "light",
+        size: "normal",
+        retry: "auto",
+        "retry-interval": 8000,
+        callback: (value) => {
+          setFailed(false);
+          setToken(value);
+        },
+        "error-callback": () => {
+          setFailed(true);
+          setToken("");
+        },
+        "expired-callback": () => setToken(""),
+        "timeout-callback": () => {
+          setFailed(true);
+          setToken("");
+        },
+      });
+      setFailed(false);
+    } catch {
+      setFailed(true);
+      setToken("");
     }
 
     return () => {
-      cancelled = true;
       if (widgetIdRef.current !== null && window.turnstile) {
         try {
           window.turnstile.remove(widgetIdRef.current);
