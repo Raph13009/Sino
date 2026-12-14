@@ -27,7 +27,7 @@ Dokploy, projet OPOPA, Compose `twenty` :
 - `redis` : `redis:8`, `--maxmemory 256mb --maxmemory-policy noeviction` (aucun port publié)
 - `db-backup` : `pg_dump` quotidien dans un volume, conservation 14 jours
 
-Le serveur rejoint le réseau Docker `dokploy-network` sous l'alias `twenty-server`. L'application Dokploy `crm-proxy` (image Caddy) est la seule chose que le tunnel Cloudflare connaît. Ne pas la supprimer et ne pas renommer son service Swarm : le tunnel pointe dessus.
+Le serveur rejoint le réseau Docker `dokploy-network` sous l'alias `twenty-server`. L'application Dokploy `crm-proxy` (image Caddy) est la seule chose que le tunnel Cloudflare connaît. Ne pas la supprimer et ne pas renommer son service Swarm : le tunnel pointe dessus. Caddy envoie `X-Forwarded-Proto: https`, et Twenty a `TRUST_PROXY=true`, sinon les URLs OAuth et MCP s'annoncent en `http://`.
 
 Postgres, Redis et les volumes ne sont pas exposés sur Internet. Les secrets (`ENCRYPTION_KEY`, mot de passe Postgres) restent dans Dokploy. Ils ne vont pas dans Git.
 
