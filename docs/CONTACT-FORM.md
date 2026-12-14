@@ -113,17 +113,19 @@ Submitted field values are not sent to analytics.
 
 ## Cloudflare Turnstile
 
-1. Open [Turnstile](https://dash.cloudflare.com/?to=/:account/turnstile) in the Cloudflare dashboard.
-2. Create a **Managed** widget named e.g. `opopa-contact`.
-3. Allow domains: `www.opopa-partners.com`, `opopa-partners.com`, `localhost`, `127.0.0.1`.
-4. Copy the **site key** into `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (Vercel + `.env.local`).
-5. Copy the **secret key** into `TURNSTILE_SECRET` (Vercel sensitive + `.env.local` only).
-6. Set `TURNSTILE_HOSTNAMES` per environment:
-   - Production: `www.opopa-partners.com,opopa-partners.com`
-   - Local: `localhost,127.0.0.1`
-7. Redeploy after changing Vercel env vars.
+Production widget (account `932a89affc4c1bd8fa0014e308232253`):
 
-For local automated tests without a real widget, Cloudflare’s always-pass dummy keys are documented in `.env.example`.
+- Name: `opopa-contact` (Managed)
+- Site key: `0x4AAAAAAGusr7kFLuuqqOeG`
+- Domains: `www.opopa-partners.com`, `opopa-partners.com`, `localhost`, `127.0.0.1`, `sino-dun.vercel.app`
+
+Env on Vercel project `sino`:
+
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` — site key above
+- `TURNSTILE_SECRET` — sensitive secret from the widget
+- `TURNSTILE_HOSTNAMES` — Production: `www.opopa-partners.com,opopa-partners.com` · Local: `localhost,127.0.0.1`
+
+Redeploy after changing Vercel env vars. For local automated tests without a real widget, Cloudflare’s always-pass dummy keys are documented in `.env.example`.
 
 ## Test locally
 
