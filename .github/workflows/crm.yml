@@ -1,0 +1,16 @@
+name: CRM
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "crm/**"
+      - ".github/workflows/crm.yml"
+
+jobs:
+  pinned-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm the pinned Twenty image is published
+        run: docker buildx imagetools inspect twentycrm/twenty:v2.70.0
