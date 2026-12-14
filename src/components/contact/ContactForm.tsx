@@ -1,9 +1,13 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Button } from "@/components/ui/Button";
+import {
+  hasTurnstileSiteKey,
+  TurnstileField,
+} from "@/components/contact/TurnstileField";
 import {
   submitContactForm,
   type ContactFormState,
@@ -15,10 +19,21 @@ const initialState: ContactFormState = {
   status: "idle",
 };
 
+const turnstileEnabled = hasTurnstileSiteKey();
+
 export function ContactForm() {
   const { dict, locale, path } = useLocale();
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [state, formAction, pending] = useActionState(
-    submitContactForm,
+    async (prev: ContactFormState, formData: FormData) => {
+      try {
+        return await submitContactForm(prev, formData);
+      } finally {
+        setTurnstileReset((n) => n + 1);
+        setTurnstileToken("");
+      }
+    },
     initialState,
   );
   const trackedSuccess = useRef(false);
@@ -51,6 +66,9 @@ export function ContactForm() {
     );
   }
 
+  const submitBlocked =
+    pending || (turnstileEnabled && turnstileToken.length === 0);
+
   return (
     <form
       key={state.revision ?? "idle"}
@@ -59,7 +77,7 @@ export function ContactForm() {
       noValidate
       aria-busy={pending}
       onSubmit={(event) => {
-        if (pending) event.preventDefault();
+        if (submitBlocked) event.preventDefault();
       }}
     >
       <input type="hidden" name="locale" value={locale} />
@@ -212,6 +230,12 @@ export function ContactForm() {
         />
       </div>
 
+      <TurnstileField
+        action="contact"
+        resetSignal={turnstileReset}
+        onTokenChange={setTurnstileToken}
+      />
+
       <p className="text-sm leading-relaxed text-charcoal">
         {dict.form.privacyNote}{" "}
         <Link href={path("/privacy")} className="underline hover:text-accent">
@@ -234,9 +258,9 @@ export function ContactForm() {
 
       <Button
         type="submit"
-        disabled={pending}
+        disabled={submitBlocked}
         showArrow={!pending}
-        aria-disabled={pending}
+        aria-disabled={submitBlocked}
       >
         {pending ? dict.form.sending : dict.form.submit}
       </Button>

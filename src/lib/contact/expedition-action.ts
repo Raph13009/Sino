@@ -14,6 +14,7 @@ import {
   submissionKey,
   wasRecentlySubmitted,
 } from "@/lib/contact/rate-limit";
+import { verifyTurnstileToken } from "@/lib/contact/turnstile";
 
 export type ExpeditionFormState = {
   status: "idle" | "success" | "error";
@@ -43,6 +44,13 @@ export async function submitExpeditionForm(
   const ip = getClientIp(headerList);
   if (!allowContactAttempt(ip)) return fail();
   if (get("website")) return { status: "success" }; // honeypot
+
+  const turnstileOk = await verifyTurnstileToken({
+    token: formData.get("cf-turnstile-response"),
+    action: "expedition",
+    remoteip: ip,
+  });
+  if (!turnstileOk) return fail();
 
   const required = z.string().min(2, copy.errors.required).max(300);
   const schema = z.object({

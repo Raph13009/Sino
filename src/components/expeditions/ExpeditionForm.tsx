@@ -3,6 +3,10 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import {
+  hasTurnstileSiteKey,
+  TurnstileField,
+} from "@/components/contact/TurnstileField";
 import { Button } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Section";
 import { getExpeditionCopy } from "@/content/expeditions";
@@ -16,6 +20,7 @@ import { cn } from "@/lib/utils";
 const initialState: ExpeditionFormState = { status: "idle" };
 const requestKeys = ["design", "itinerary", "discuss"] as const;
 type RequestKey = (typeof requestKeys)[number];
+const turnstileEnabled = hasTurnstileSiteKey();
 
 const fieldClass = (invalid: boolean) =>
   cn(
@@ -32,9 +37,23 @@ export function ExpeditionForm() {
   const { locale, path } = useLocale();
   const c = getExpeditionCopy(locale);
   const f = c.form;
-  const [state, action, pending] = useActionState(submitExpeditionForm, initialState);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const [state, action, pending] = useActionState(
+    async (prev: ExpeditionFormState, formData: FormData) => {
+      try {
+        return await submitExpeditionForm(prev, formData);
+      } finally {
+        setTurnstileReset((n) => n + 1);
+        setTurnstileToken("");
+      }
+    },
+    initialState,
+  );
   const [request, setRequest] = useState<RequestKey>("design");
   const tracked = useRef(false);
+  const submitBlocked =
+    pending || (turnstileEnabled && turnstileToken.length === 0);
 
   useEffect(() => {
     const sync = () => {
@@ -98,6 +117,9 @@ export function ExpeditionForm() {
                 noValidate
                 aria-busy={pending}
                 className={cn("space-y-6", pending && "pointer-events-none")}
+                onSubmit={(event) => {
+                  if (submitBlocked) event.preventDefault();
+                }}
               >
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="request" value={request} />
@@ -154,6 +176,12 @@ export function ExpeditionForm() {
                   <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
 
+                <TurnstileField
+                  action="expedition"
+                  resetSignal={turnstileReset}
+                  onTokenChange={setTurnstileToken}
+                />
+
                 <p className="text-sm leading-relaxed text-charcoal">
                   {f.privacyNote}{" "}
                   <Link href={path("/privacy")} className="underline hover:text-accent">{f.privacyLink}</Link>.
@@ -163,7 +191,12 @@ export function ExpeditionForm() {
                   <p className="text-sm text-accent" role="alert">{state.message}</p>
                 ) : null}
 
-                <Button type="submit" disabled={pending} showArrow={!pending}>
+                <Button
+                  type="submit"
+                  disabled={submitBlocked}
+                  showArrow={!pending}
+                  aria-disabled={submitBlocked}
+                >
                   {pending ? f.sending : f.submit}
                 </Button>
               </form>
