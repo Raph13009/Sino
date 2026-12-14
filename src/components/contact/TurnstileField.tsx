@@ -15,7 +15,7 @@ type TurnstileRenderOptions = {
   retry?: "auto" | "never";
   "retry-interval"?: number;
   callback?: (token: string) => void;
-  "error-callback"?: () => void;
+  "error-callback"?: (errorCode?: string) => void;
   "expired-callback"?: () => void;
   "timeout-callback"?: () => void;
 };
@@ -44,11 +44,14 @@ type TurnstileFieldProps = {
 };
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+const MAX_AUTO_REMOUNTS = 2;
 
 /**
  * Explicit Turnstile widget in Managed mode.
- * Do not call turnstile.ready() — Next.js Script loads api.js with async/defer,
- * and ready() throws TurnstileError in that case (which crashed /contact).
+ * Do not call turnstile.ready() — Next.js Script loads api.js with async/defer.
+ *
+ * Note: Chrome DevTools device emulation + open Console commonly trigger
+ * Cloudflare error 600010 ("bot behavior"). Real browsers without DevTools work.
  */
 export function TurnstileField({
   action,
@@ -58,11 +61,13 @@ export function TurnstileField({
 }: TurnstileFieldProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<TurnstileWidgetId | null>(null);
+  const remountsRef = useRef(0);
   const [token, setToken] = useState("");
   const [scriptReady, setScriptReady] = useState(() =>
     typeof window !== "undefined" ? Boolean(window.turnstile) : false,
   );
   const [failed, setFailed] = useState(false);
+  const [mountKey, setMountKey] = useState(0);
   const reactId = useId();
   const containerId = `cf-turnstile-${reactId.replace(/:/g, "")}`;
 
@@ -75,40 +80,10 @@ export function TurnstileField({
       return;
     }
 
-    if (widgetIdRef.current !== null) {
-      return;
-    }
+    let cancelled = false;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
 
-    try {
-      widgetIdRef.current = window.turnstile.render(containerRef.current, {
-        sitekey: SITE_KEY,
-        action,
-        appearance: "always",
-        theme: "light",
-        size: "normal",
-        retry: "auto",
-        "retry-interval": 8000,
-        callback: (value) => {
-          setFailed(false);
-          setToken(value);
-        },
-        "error-callback": () => {
-          setFailed(true);
-          setToken("");
-        },
-        "expired-callback": () => setToken(""),
-        "timeout-callback": () => {
-          setFailed(true);
-          setToken("");
-        },
-      });
-      setFailed(false);
-    } catch {
-      setFailed(true);
-      setToken("");
-    }
-
-    return () => {
+    const clearWidget = () => {
       if (widgetIdRef.current !== null && window.turnstile) {
         try {
           window.turnstile.remove(widgetIdRef.current);
@@ -118,19 +93,79 @@ export function TurnstileField({
         widgetIdRef.current = null;
       }
     };
-  }, [action, scriptReady]);
+
+    const scheduleRemount = () => {
+      if (cancelled) return;
+      if (remountsRef.current >= MAX_AUTO_REMOUNTS) {
+        setFailed(true);
+        return;
+      }
+      remountsRef.current += 1;
+      retryTimer = setTimeout(() => {
+        if (cancelled) return;
+        clearWidget();
+        setMountKey((n) => n + 1);
+      }, 1200);
+    };
+
+    try {
+      clearWidget();
+      widgetIdRef.current = window.turnstile.render(containerRef.current, {
+        sitekey: SITE_KEY,
+        action,
+        appearance: "always",
+        theme: "light",
+        size: "normal",
+        retry: "auto",
+        "retry-interval": 8000,
+        callback: (value) => {
+          if (cancelled) return;
+          remountsRef.current = 0;
+          setFailed(false);
+          setToken(value);
+        },
+        "error-callback": () => {
+          if (cancelled) return;
+          setToken("");
+          scheduleRemount();
+        },
+        "expired-callback": () => {
+          if (cancelled) return;
+          setToken("");
+        },
+        "timeout-callback": () => {
+          if (cancelled) return;
+          setToken("");
+          scheduleRemount();
+        },
+      });
+      setFailed(false);
+    } catch {
+      setToken("");
+      scheduleRemount();
+    }
+
+    return () => {
+      cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+      clearWidget();
+    };
+  }, [action, scriptReady, mountKey]);
 
   useEffect(() => {
     if (resetSignal === 0) return;
-    if (widgetIdRef.current === null || !window.turnstile) return;
-    try {
-      window.turnstile.reset(widgetIdRef.current);
-    } catch {
-      // Ignore reset races after remount.
-    }
-    setToken("");
+    remountsRef.current = 0;
     setFailed(false);
+    setToken("");
+    setMountKey((n) => n + 1);
   }, [resetSignal]);
+
+  function handleManualRetry() {
+    remountsRef.current = 0;
+    setFailed(false);
+    setToken("");
+    setMountKey((n) => n + 1);
+  }
 
   if (!SITE_KEY) {
     return null;
@@ -152,9 +187,18 @@ export function TurnstileField({
       />
       <input type="hidden" name="cf-turnstile-response" value={token} />
       {failed ? (
-        <p className="mt-2 text-sm text-accent" role="alert">
-          Security check failed to load. Please refresh the page and try again.
-        </p>
+        <div className="mt-2 space-y-2">
+          <p className="text-sm text-accent" role="alert">
+            Security check failed. Close developer tools if open, then retry.
+          </p>
+          <button
+            type="button"
+            onClick={handleManualRetry}
+            className="text-sm underline hover:text-accent"
+          >
+            Retry security check
+          </button>
+        </div>
       ) : null}
     </div>
   );
