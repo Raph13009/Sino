@@ -139,7 +139,6 @@ export function TurnstileField({
           scheduleRemount();
         },
       });
-      setFailed(false);
     } catch {
       setToken("");
       scheduleRemount();
@@ -155,9 +154,12 @@ export function TurnstileField({
   useEffect(() => {
     if (resetSignal === 0) return;
     remountsRef.current = 0;
-    setFailed(false);
-    setToken("");
-    setMountKey((n) => n + 1);
+    const timer = setTimeout(() => {
+      setFailed(false);
+      setToken("");
+      setMountKey((n) => n + 1);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [resetSignal]);
 
   function handleManualRetry() {
