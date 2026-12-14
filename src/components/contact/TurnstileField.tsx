@@ -12,6 +12,8 @@ type TurnstileRenderOptions = {
   appearance?: "always" | "execute" | "interaction-only";
   theme?: "light" | "dark" | "auto";
   size?: "normal" | "flexible" | "compact";
+  retry?: "auto" | "never";
+  "retry-interval"?: number;
   callback?: (token: string) => void;
   "error-callback"?: () => void;
   "expired-callback"?: () => void;
@@ -19,11 +21,12 @@ type TurnstileRenderOptions = {
 };
 
 type TurnstileApi = {
+  ready: (callback: () => void) => void;
   render: (
-    container: HTMLElement,
+    container: HTMLElement | string,
     options: TurnstileRenderOptions,
   ) => TurnstileWidgetId;
-  reset: (widgetId: TurnstileWidgetId) => void;
+  reset: (widgetId?: TurnstileWidgetId) => void;
   remove: (widgetId: TurnstileWidgetId) => void;
 };
 
@@ -44,8 +47,9 @@ type TurnstileFieldProps = {
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 
 /**
- * Explicit Turnstile widget. Managed mode with interaction-only appearance
- * stays out of the way for most humans and only surfaces a challenge when needed.
+ * Explicit Turnstile widget in Managed mode.
+ * Uses appearance "always" so the challenge UI is reliable on mobile Safari /
+ * DevTools emulation (interaction-only + flexible can fail with "No available adapters").
  */
 export function TurnstileField({
   action,
@@ -59,7 +63,9 @@ export function TurnstileField({
   const [scriptReady, setScriptReady] = useState(() =>
     typeof window !== "undefined" ? Boolean(window.turnstile) : false,
   );
+  const [failed, setFailed] = useState(false);
   const reactId = useId();
+  const containerId = `cf-turnstile-${reactId.replace(/:/g, "")}`;
 
   useEffect(() => {
     onTokenChange?.(token);
@@ -70,25 +76,57 @@ export function TurnstileField({
       return;
     }
 
-    if (widgetIdRef.current !== null) {
-      return;
+    let cancelled = false;
+
+    const mount = () => {
+      if (cancelled || !containerRef.current || !window.turnstile) return;
+      if (widgetIdRef.current !== null) return;
+
+      try {
+        widgetIdRef.current = window.turnstile.render(containerRef.current, {
+          sitekey: SITE_KEY,
+          action,
+          appearance: "always",
+          theme: "light",
+          size: "normal",
+          retry: "auto",
+          "retry-interval": 8000,
+          callback: (value) => {
+            setFailed(false);
+            setToken(value);
+          },
+          "error-callback": () => {
+            setFailed(true);
+            setToken("");
+          },
+          "expired-callback": () => setToken(""),
+          "timeout-callback": () => {
+            setFailed(true);
+            setToken("");
+          },
+        });
+        setFailed(false);
+      } catch {
+        setFailed(true);
+        setToken("");
+      }
+    };
+
+    // Prefer turnstile.ready so adapters are registered before render.
+    if (typeof window.turnstile.ready === "function") {
+      window.turnstile.ready(mount);
+    } else {
+      mount();
     }
 
-    widgetIdRef.current = window.turnstile.render(containerRef.current, {
-      sitekey: SITE_KEY,
-      action,
-      appearance: "interaction-only",
-      theme: "light",
-      size: "flexible",
-      callback: (value) => setToken(value),
-      "error-callback": () => setToken(""),
-      "expired-callback": () => setToken(""),
-      "timeout-callback": () => setToken(""),
-    });
-
     return () => {
+      cancelled = true;
       if (widgetIdRef.current !== null && window.turnstile) {
-        window.turnstile.remove(widgetIdRef.current);
+        try {
+          window.turnstile.remove(widgetIdRef.current);
+        } catch {
+          // Widget may already be gone after a React remount.
+        }
         widgetIdRef.current = null;
       }
     };
@@ -97,8 +135,13 @@ export function TurnstileField({
   useEffect(() => {
     if (resetSignal === 0) return;
     if (widgetIdRef.current === null || !window.turnstile) return;
-    window.turnstile.reset(widgetIdRef.current);
+    try {
+      window.turnstile.reset(widgetIdRef.current);
+    } catch {
+      // Ignore reset races after remount.
+    }
     setToken("");
+    setFailed(false);
   }, [resetSignal]);
 
   if (!SITE_KEY) {
@@ -111,13 +154,20 @@ export function TurnstileField({
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
         onReady={() => setScriptReady(true)}
+        onError={() => setFailed(true)}
       />
       <div
         ref={containerRef}
-        id={`cf-turnstile-${reactId.replace(/:/g, "")}`}
-        className="min-h-0"
+        id={containerId}
+        className="min-h-[65px]"
+        aria-live="polite"
       />
       <input type="hidden" name="cf-turnstile-response" value={token} />
+      {failed ? (
+        <p className="mt-2 text-sm text-accent" role="alert">
+          Security check failed to load. Please refresh the page and try again.
+        </p>
+      ) : null}
     </div>
   );
 }
