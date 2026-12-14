@@ -10,6 +10,9 @@ The contact form on `/contact` (and `/zh/contact`) submits on the OPOPA site thr
 | `RESEND_FROM_EMAIL` | No | Sender address | Leave unset until `opopa-partners.com` is verified. Defaults to Resend’s onboarding sender `OPOPA <beth.t@example.com>`. |
 | `CONTACT_NOTIFICATION_EMAIL` | No | Internal notification recipient | Defaults to `contact@opopa-partners.com` (`siteConfig.email`). |
 | `NEXT_PUBLIC_SITE_URL` | No | Site metadata | Not used for mail delivery. |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | **Yes** (prod) | Contact / expedition widgets | Public site key only. Safe in the browser. |
+| `TURNSTILE_SECRET` | **Yes** (prod) | Server Actions (`src/lib/contact/turnstile.ts`) | Never prefix with `NEXT_PUBLIC_`. |
+| `TURNSTILE_HOSTNAMES` | **Yes** (prod) | Siteverify hostname allowlist | Comma-separated. Production: `www.opopa-partners.com,opopa-partners.com`. Do not include `localhost` in production. |
 
 Copy `.env.example` to `.env.local` for local development. `.env.local` is gitignored.
 
@@ -99,11 +102,30 @@ Server-side Zod validation covers:
 
 Spam controls:
 
+- Cloudflare Turnstile (Managed, interaction-only) with mandatory server-side Siteverify
 - hidden honeypot field (`website`)
 - in-memory rate limit (5 attempts / 15 minutes / IP)
 - duplicate-submission guard for the same email + IP
 
+Missing, invalid, expired, or already-used Turnstile tokens are rejected before any email is sent. The expedition form uses the same gate (`action: expedition`). There is no public REST contact endpoint that bypasses these Server Actions.
+
 Submitted field values are not sent to analytics.
+
+## Cloudflare Turnstile
+
+Production widget (account `932a89affc4c1bd8fa0014e308232253`):
+
+- Name: `opopa-contact` (Managed)
+- Site key: `0x4AAAAAAGusr7kFLuuqqOeG`
+- Domains: `www.opopa-partners.com`, `opopa-partners.com`, `localhost`, `127.0.0.1`, `sino-dun.vercel.app`
+
+Env on Vercel project `sino`:
+
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` — site key above
+- `TURNSTILE_SECRET` — sensitive secret from the widget
+- `TURNSTILE_HOSTNAMES` — Production: `www.opopa-partners.com,opopa-partners.com` · Local: `localhost,127.0.0.1`
+
+Redeploy after changing Vercel env vars. For local automated tests without a real widget, Cloudflare’s always-pass dummy keys are documented in `.env.example`.
 
 ## Test locally
 
@@ -131,7 +153,10 @@ Without `RESEND_API_KEY`, validation still runs. Delivery returns the generic vi
 ## Code map
 
 - UI: `src/components/contact/ContactForm.tsx`
+- Turnstile widget: `src/components/contact/TurnstileField.tsx`
 - Server Action: `src/lib/contact/actions.ts`
+- Siteverify: `src/lib/contact/turnstile.ts`
 - Validation: `src/lib/contact/schema.ts`
 - Resend delivery: `src/lib/contact/email.ts`
 - Sender / recipient config: `src/lib/contact/config.ts`
+- Expedition form (same mailer + Turnstile): `src/lib/contact/expedition-action.ts`

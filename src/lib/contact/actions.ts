@@ -19,6 +19,7 @@ import {
   type ContactFieldName,
   type ContactFormValues,
 } from "@/lib/contact/schema";
+import { verifyTurnstileToken } from "@/lib/contact/turnstile";
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -61,6 +62,15 @@ export async function submitContactForm(
 
   if (honeypot) {
     return { status: "success" };
+  }
+
+  const turnstileOk = await verifyTurnstileToken({
+    token: formData.get("cf-turnstile-response"),
+    action: "contact",
+    remoteip: ip,
+  });
+  if (!turnstileOk) {
+    return failedState(dict.form.errors.generic, values);
   }
 
   const parsed = createContactSchema(dict).safeParse(values);

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/cms/docs-parser.test.ts src/lib/cms/image-variants.test.ts src/lib/insights/schema.test.ts"
+    "test": "tsx --test src/lib/cms/docs-parser.test.ts src/lib/cms/image-variants.test.ts src/lib/insights/schema.test.ts src/lib/contact/turnstile.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
