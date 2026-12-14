@@ -744,6 +744,7 @@ export const en = {
     ],
     errors: {
       required: "This field is required.",
+      messageTooShort: "Please write at least 20 characters about your project.",
       email: "Please enter a valid work email.",
       phone: "Please enter a valid phone number or WeChat ID.",
       generic: "Something went wrong. Please try again.",

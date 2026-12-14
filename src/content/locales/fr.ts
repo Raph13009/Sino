@@ -143,6 +143,8 @@ export const fr: Dictionary = {
     successBody: "Nous répondons avec la prochaine étape.",
     errors: {
       required: "Ce champ est obligatoire.",
+      messageTooShort:
+        "Décrivez votre projet en au moins 20 caractères.",
       email: "Veuillez saisir un email professionnel valide.",
       phone: "Veuillez saisir un numéro de téléphone ou un identifiant WeChat valide.",
       generic: "Une erreur est survenue. Veuillez réessayer.",

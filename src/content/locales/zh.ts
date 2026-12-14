@@ -733,6 +733,7 @@ export const zh = {
     ],
     errors: {
       required: "此项为必填。",
+      messageTooShort: "请至少用 20 个字符描述您的项目。",
       email: "请输入有效的工作邮箱。",
       phone: "请输入有效的电话号码或微信号。",
       generic: "提交失败，请稍后重试。",

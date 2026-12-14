@@ -72,7 +72,7 @@ export function createContactSchema(dict: Dictionary) {
     message: z
       .string()
       .trim()
-      .min(20, dict.form.errors.required)
+      .min(20, dict.form.errors.messageTooShort)
       .max(5000, dict.form.errors.required),
   });
 }
